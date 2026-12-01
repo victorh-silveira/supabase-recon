@@ -1,15 +1,15 @@
 # Supabase Recon Analyzer
 
-[![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](app/.python-version)
-[![Architecture](https://img.shields.io/badge/Architecture-DDD%20%7C%20Hexagonal-0A66C2)](docs/arquitetura.md)
-[![Types](https://img.shields.io/badge/mypy-strict-2A6DB0?logo=python&logoColor=white)](app/pyproject.toml)
-[![Lint](https://img.shields.io/badge/Ruff-lint%20%7C%20format-D7FF64?logo=ruff&logoColor=black)](app/pyproject.toml)
-[![Coverage](https://img.shields.io/badge/coverage-100%25%20branch-0F9D58)](docs/engineering-standards.md)
-[![Tests](https://img.shields.io/badge/pytest-TDD%20unit%20%7C%20integration-0F9D58?logo=pytest&logoColor=white)](app/tests)
-[![Security](https://img.shields.io/badge/security-bandit%20%7C%20pip--audit%20%7C%20gitleaks-C0392B)](docs/engineering-standards.md)
-[![Pre-commit](https://img.shields.io/badge/pre--commit-gates%20ativos-FAB040?logo=pre-commit&logoColor=white)](linters/pre-commit-config.yaml)
-[![Commits](https://img.shields.io/badge/commits-Conventional%20Commits-FE5196?logo=conventionalcommits&logoColor=white)](linters/commitlint.config.mjs)
-[![CI](https://github.com/victorh-silveira/supabase-recon/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/victorh-silveira/supabase-recon/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white)](app/.python-version)
+[![Architecture](https://img.shields.io/badge/Architecture-DDD%20%7C%20Hexagonal-0A66C2?style=for-the-badge)](docs/arquitetura.md)
+[![Types](https://img.shields.io/badge/mypy-strict-2A6DB0?style=for-the-badge&logo=python&logoColor=white)](app/pyproject.toml)
+[![Lint](https://img.shields.io/badge/Ruff-lint%20%7C%20format-D7FF64?style=for-the-badge&logo=ruff&logoColor=black)](app/pyproject.toml)
+[![Coverage](https://img.shields.io/badge/coverage-100%25%20branch-0F9D58?style=for-the-badge)](docs/engineering-standards.md)
+[![Tests](https://img.shields.io/badge/pytest-TDD%20unit%20%7C%20integration-0F9D58?style=for-the-badge&logo=pytest&logoColor=white)](app/tests)
+[![Security](https://img.shields.io/badge/security-bandit%20%7C%20pip--audit%20%7C%20gitleaks-C0392B?style=for-the-badge)](docs/engineering-standards.md)
+[![Pre-commit](https://img.shields.io/badge/pre--commit-gates%20ativos-FAB040?style=for-the-badge&logo=pre-commit&logoColor=white)](linters/pre-commit-config.yaml)
+[![Commits](https://img.shields.io/badge/commits-Conventional%20Commits-FE5196?style=for-the-badge&logo=conventionalcommits&logoColor=white)](linters/commitlint.config.mjs)
+[![CI](https://img.shields.io/github/actions/workflow/status/victorh-silveira/supabase-recon/ci.yml?branch=main&label=CI&style=for-the-badge)](https://github.com/victorh-silveira/supabase-recon/actions/workflows/ci.yml)
 
 Ferramenta profissional de reconhecimento e mapeamento automatizado de segurança para aplicações modernas construídas com **Lovable** e **Supabase**. O analisador realiza engenharia reversa defensiva em bundles JavaScript compilados para descobrir infraestruturas de backend, endpoints de autenticação, tabelas expostas e configurações de API.
 
