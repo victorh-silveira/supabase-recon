@@ -1,3 +1,13 @@
+## [1.1.7](https://github.com/victorh-silveira/supabase-recon/compare/v1.1.6...v1.1.7) (2026-12-01)
+
+### Correções
+
+* **app:** atualizar .python-version para 3.14.10 compativel com Ubuntu 26.04 ([3137ee5](https://github.com/victorh-silveira/supabase-recon/commit/3137ee55de7900cc05cf59f9a15ec160e878f99f))
+
+### Documentação
+
+* **repo:** atualizar estilo dos badges no README para for-the-badge ([6547efb](https://github.com/victorh-silveira/supabase-recon/commit/6547efb73758d78f23a6c5e34872fe6dd9f1b3f7))
+
 ## [1.1.6](https://github.com/victorh-silveira/supabase-recon/compare/v1.1.5...v1.1.6) (2026-11-14)
 
 ### Refatoração
