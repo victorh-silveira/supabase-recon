@@ -1,13 +1,11 @@
 extends: default
+
 rules:
-  line-length: disable
+  line-length:
+    max: 140
+    level: warning
   document-start: disable
-  truthy: disable
-  comments: disable
-  braces:
-    max-spaces-inside: 1
-  brackets:
-    max-spaces-inside: 1
-  indentation:
-    spaces: consistent
-    indent-sequences: whatever
+  truthy:
+    allowed-values: ["true", "false", "on", "off"]
+  comments:
+    min-spaces-from-content: 1
