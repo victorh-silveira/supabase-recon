@@ -56,21 +56,12 @@ def main() -> None:
         (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     )
     jobs = workflow["jobs"]
-    if "ci" not in jobs["release"]["needs"]:
-        raise SystemExit("O job release deve depender da matriz ci")
-    job_ci = jobs["ci"]
-    if job_ci.get("continue-on-error") or job_ci.get("if"):
-        raise SystemExit("A matriz ci nao pode ser condicional ou tolerante a falha")
-    estrategia = job_ci.get("strategy", {})
-    if estrategia.get("fail-fast") is not True:
-        raise SystemExit("A matriz ci deve manter fail-fast: true")
-    matriz = estrategia.get("matrix", {}).get("include", [])
-    if not matriz or matriz[0].get("target") != "commitlint":
-        raise SystemExit("O primeiro item da matriz ci deve ser commitlint")
-    obrigatorios = {f"ci-{item['target']}" for item in matriz}
+    obrigatorios = {
+        f"ci-{job}" for job in jobs["release"]["needs"] if not job.startswith("deploy-")
+    }
     if locais != obrigatorios:
         raise SystemExit(
-            f"Gates divergentes entre ci-local e matriz ci: {sorted(locais ^ obrigatorios)}"
+            f"Gates divergentes entre ci-local e release: {sorted(locais ^ obrigatorios)}"
         )
     qualidade = next(
         linha for linha in makefile.splitlines() if linha.startswith("ci-quality:")
@@ -93,17 +84,16 @@ def main() -> None:
             ):
                 raise SystemExit(f"Hook de qualidade ausente em {arquivo.name}")
     for alvo in sorted(locais):
-        nome = alvo.removeprefix("ci-")
-        condicao_esperada = f"matrix.target == '{nome}'"
-        for step in job_ci["steps"]:
+        job = jobs[alvo.removeprefix("ci-")]
+        if job.get("continue-on-error") or job.get("if"):
+            raise SystemExit(f"Gate condicional ou tolerante a falha: {alvo}")
+        for step in job["steps"]:
             if any(re.match(rf"^make {alvo}(?: |$)", cmd) for cmd in comandos([step])):
-                if step.get("continue-on-error"):
-                    raise SystemExit(f"Etapa obrigatória tolerante a falha: {alvo}")
-                if step.get("if") not in (None, condicao_esperada):
-                    raise SystemExit(f"Condição inválida para etapa obrigatória: {alvo}")
+                if step.get("if") or step.get("continue-on-error"):
+                    raise SystemExit(f"Etapa obrigatória pode ser ignorada: {alvo}")
                 break
         else:
-            raise SystemExit(f"A matriz ci precisa chamar make {alvo}")
+            raise SystemExit(f"O job precisa chamar make {alvo}")
 
 
 if __name__ == "__main__":
