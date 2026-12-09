@@ -1,3 +1,10 @@
+## [1.1.9](https://github.com/victorh-silveira/supabase-recon/compare/v1.1.8...v1.1.9) (2026-12-09)
+
+### Correções
+
+* **repo:** validar o título do PR antes da integração ([4173a23](https://github.com/victorh-silveira/supabase-recon/commit/4173a2360f540042c7e12fd972ce0c06956af6be))
+* **repo:** validar o título do PR antes da integração ([dfd6a99](https://github.com/victorh-silveira/supabase-recon/commit/dfd6a99716c7ae76b886f0ecfd89708bb27b3680))
+
 ## [1.1.8](https://github.com/victorh-silveira/supabase-recon/compare/v1.1.7...v1.1.8) (2026-12-09)
 
 ### Correções
