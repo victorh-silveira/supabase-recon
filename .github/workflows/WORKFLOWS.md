@@ -40,7 +40,7 @@ Python e Workflows em paralelo. Steps do Python sao sequenciais (crash-first). R
 ├── workflows/
 ├── release/
 ├── sync-tags/
-└── pipeline-summary/
+└── shared/pipeline-summary/
 ```
 
 O step `Workflows | Lint` (actionlint) analisa apenas [`.github/workflows/ci.yml`](workflows/ci.yml). O arquivo em `workflows/templates/` e markdown de anuncio, nao um workflow.
