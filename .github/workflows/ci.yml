@@ -43,6 +43,7 @@ jobs:
 
   python:
     name: CI - Python
+    needs: [commitlint]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -88,6 +89,7 @@ jobs:
 
   workflows:
     name: CI - Workflows
+    needs: [commitlint]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -122,7 +124,7 @@ jobs:
 
   pipeline-summary:
     name: CI - Resumo
-    needs: [python, workflows, release]
+    needs: [commitlint, python, workflows, release]
     if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -132,6 +134,7 @@ jobs:
       - name: Resumo | Pipeline
         uses: ./.github/actions/ci/pipeline-summary
         with:
+          commitlint: ${{ needs.commitlint.result }}
           python: ${{ needs.python.result }}
           workflows: ${{ needs.workflows.result }}
           release: ${{ needs.release.result }}
