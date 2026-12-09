@@ -1,14 +1,14 @@
-# Aether Release: {VERSION}
+# Supabase Recon — Release {VERSION}
 
-O sistema de CI/CD detectou uma nova evolução no ecossistema **Aether Singularity**.
+CI gerou uma nova versao do motor **Supabase Recon**.
 
-### Detalhes da Atualizacao
-- **Versão:** `{VERSION}`
+### Detalhes
+- **Versao:** `{VERSION}`
 - **Data:** `{DATE}`
-- **Alvo:** `Configurável via settings.json`
+- **Stack:** Python (Clean Architecture / Hexagonal), analise de bundles e OpenAPI
 
-### Registro de Alteracoes
+### Historico
 {CHANGELOG}
 
 ---
-*Este release foi gerado automaticamente pelo motor de Governanca Aether.*
+Release automatico (semantic-release).

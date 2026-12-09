@@ -1,26 +1,28 @@
-name: Release semântico
-description: semantic-release — versão, CHANGELOG e GitHub Release
+name: CI - Versao semantica
+description: Release semantica com CHANGELOG e publicacao no GitHub
 
 inputs:
   github_token:
-    description: Token do GitHub (GITHUB_TOKEN)
+    description: Token do GitHub
     required: true
 
 runs:
   using: composite
   steps:
-    - name: Configurar Node.js 24
+    - name: Release | Node
       uses: actions/setup-node@v4
       with:
         node-version: "24"
-    - name: Cache npm para semantic-release
+
+    - name: Release | Cache
       uses: actions/cache@v4
       with:
         path: ~/.npm
-        key: npm-cache-${{ runner.os }}-semantic-release-v9
+        key: npm-release-${{ runner.os }}-${{ hashFiles('linters/releaserc.json') }}
         restore-keys: |
-          npm-cache-${{ runner.os }}-semantic-release-
-    - name: Instalar pacotes do semantic-release
+          npm-release-${{ runner.os }}-
+
+    - name: Release | Install
       shell: bash
       run: |
         npm install --no-save --prefer-offline \
@@ -31,11 +33,13 @@ runs:
           @semantic-release/git \
           @semantic-release/exec \
           @semantic-release/github \
-          conventional-changelog-conventionalcommits@9
-    - name: Executar semantic-release
+          conventional-changelog-conventionalcommits@^8.0.0
+
+    - name: Release | Semantic
       shell: bash
       env:
         GITHUB_TOKEN: ${{ inputs.github_token }}
+        GH_TOKEN: ${{ inputs.github_token }}
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"
