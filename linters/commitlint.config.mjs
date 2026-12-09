@@ -1,49 +1,72 @@
 export default {
   extends: ["@commitlint/config-conventional"],
+  defaultIgnores: process.env.COMMITLINT_STDIN !== "1",
+
+  plugins: [
+    {
+      rules: {
+        "subject-pt-br": ({ subject }) => {
+          if (!subject) return [true];
+          const englishWords = [
+            /\badd\b/i, /\badding\b/i, /\badded\b/i,
+            /\bupdate\b/i, /\bupdating\b/i, /\bupdated\b/i,
+            /\bremove\b/i, /\bremoving\b/i, /\bremoved\b/i,
+            /\brefine\b/i, /\brefining\b/i, /\brefined\b/i,
+            /\btune\b/i, /\btuning\b/i, /\btuned\b/i,
+            /\bveto\b/i, /\bvetoing\b/i, /\bvetoed\b/i,
+            /\btighten\b/i, /\btightening\b/i, /\btightened\b/i,
+            /\bimplement\b/i, /\bimplementing\b/i, /\bimplemented\b/i,
+            /\balign\b/i, /\baligning\b/i, /\baligned\b/i,
+            /\bfix\b/i, /\bfixing\b/i, /\bfixed\b/i,
+            /\btest\b/i, /\btesting\b/i, /\btested\b/i,
+            /\bclean\b/i, /\bcleaning\b/i, /\bcleaned\b/i,
+            /\ballow\b/i, /\ballowing\b/i, /\ballowed\b/i,
+            /\bchange\b/i, /\bchanging\b/i, /\bchanged\b/i,
+          ];
+          const found = englishWords.find((regex) => regex.test(subject));
+          if (found) {
+            return [
+              false,
+              `O assunto do commit deve ser escrito em Portugues (PT-BR). Palavra em ingles detectada: "${subject}"`,
+            ];
+          }
+          return [true];
+        },
+      },
+    },
+  ],
+
   rules: {
+    "subject-pt-br": [2, "always"],
     "type-enum": [
       2,
       "always",
       [
-        "build",    // Build/Dependências externas
-        "chore",    // Manutenção/Configurações de ferramentas
-        "ci",       // Integração Contínua (GitHub Actions)
-        "docs",     // Documentação técnica
-        "feat",     // Nova funcionalidade/lógica
-        "fix",      // Correção de bug no motor ou análise
-        "perf",     // Melhoria de performance em download/regex
-        "qa",       // Auditoria de Qualidade e Linters
-        "refactor", // Refatoração de código sem mudança de lógica
-        "revert",   // Reversão de commits
-        "style",    // Estilo, formatação e remoção de comentários
-        "test",     // Adição ou modificação de testes
+        "build",
+        "chore",
+        "ci",
+        "docs",
+        "feat",
+        "fix",
+        "perf",
+        "qa",
+        "refactor",
+        "revert",
+        "style",
+        "test",
       ],
     ],
     "scope-enum": [
       2,
       "always",
-      [
-        "all",      // Mudanças transversais ao projeto
-        "app",      // Camada de Aplicação (Casos de Uso)
-        "bundle",   // Lógica de análise de JS Bundles
-        "cli",      // Interface de linha de comando (Presentation)
-        "config",   // Alterações em arquivos de configuração
-        "deps",     // Atualização de dependências (requirements)
-        "domain",   // Core Domain (Entidades e Regras de Negócio)
-        "infra",    // Infraestrutura (HTTP, Filesystem)
-        "regex",    // Motores de extração Regex
-        "repo",     // Arquivos de raiz (.gitignore, .gitattributes)
-        "swagger",  // Lógica de geração do OpenAPI/YAML
-        "test",     // Suite de testes unitários/integração
-        "tester",   // Módulo de teste de endpoints ativos
-        "linters",  // Configuracoes em linters/ ou hooks
-      ],
+      ["all", "app", "bundle", "cli", "config", "deps", "domain", "infra", "linters", "regex", "repo", "swagger", "test", "tester"],
     ],
     "type-case": [2, "always", "lower-case"],
     "type-empty": [2, "never"],
-    "scope-empty": [0],             // Opcional
+    "scope-empty": [2, "never"],
     "subject-empty": [2, "never"],
-    "subject-case": [0],            // Permite Case-Sensitive para nomes de classes/métodos
+    "subject-case": [0],
+    "body-leading-blank": [2, "always"],
     "header-max-length": [2, "always", 100],
   },
 };

@@ -25,34 +25,40 @@
             "release": "patch"
           },
           {
-            "type": "refactor",
-            "release": "patch"
-          },
-          {
-            "type": "qa",
-            "release": "patch"
-          },
-          {
-            "type": "style",
-            "release": "patch"
-          },
-          {
-            "type": "build",
-            "release": "patch"
-          },
-          {
             "type": "revert",
             "release": "patch"
           },
           {
-            "type": "chore",
-            "scope": "deps",
-            "release": "patch"
+            "type": "refactor",
+            "release": false
+          },
+          {
+            "type": "qa",
+            "release": false
+          },
+          {
+            "type": "style",
+            "release": false
+          },
+          {
+            "type": "build",
+            "release": false
+          },
+          {
+            "type": "test",
+            "release": false
+          },
+          {
+            "type": "ci",
+            "release": false
           },
           {
             "type": "docs",
-            "scope": "README",
-            "release": "patch"
+            "release": false
+          },
+          {
+            "type": "chore",
+            "release": false
           }
         ]
       }
@@ -70,52 +76,47 @@
             },
             {
               "type": "fix",
-              "section": "Correções",
+              "section": "Correcoes de Bug",
               "hidden": false
             },
             {
               "type": "perf",
-              "section": "Performance",
+              "section": "Melhorias de Performance",
               "hidden": false
             },
             {
               "type": "refactor",
-              "section": "Refatoração",
+              "section": "Refatoracoes Tecnicas",
               "hidden": false
             },
             {
               "type": "qa",
-              "section": "Qualidade e Segurança",
-              "hidden": false
-            },
-            {
-              "type": "style",
-              "section": "Estilo e Limpeza",
-              "hidden": false
-            },
-            {
-              "type": "build",
-              "section": "Build e Dependências",
-              "hidden": false
-            },
-            {
-              "type": "test",
-              "section": "Testes",
+              "section": "Qualidade e Governanca",
               "hidden": false
             },
             {
               "type": "docs",
-              "section": "Documentação",
+              "section": "Documentacao",
               "hidden": false
             },
             {
+              "type": "style",
+              "hidden": true
+            },
+            {
+              "type": "build",
+              "hidden": true
+            },
+            {
+              "type": "test",
+              "hidden": true
+            },
+            {
               "type": "ci",
-              "section": "CI/CD",
               "hidden": true
             },
             {
               "type": "chore",
-              "section": "Manutenção",
               "hidden": true
             }
           ]
@@ -133,8 +134,7 @@
       {
         "assets": [
           "docs/CHANGELOG.md",
-          "pyproject.toml",
-          "requirements.txt"
+          "app/pyproject.toml"
         ],
         "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
       }
