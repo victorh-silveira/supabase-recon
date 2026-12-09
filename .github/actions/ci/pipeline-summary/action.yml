@@ -1,14 +1,8 @@
 name: CI - Resumo
 description: Publica status dos jobs no GitHub Summary
 inputs:
-  commitlint:
-    description: Resultado do job CI - Commitlint
-    required: true
-  python:
-    description: Resultado do job CI - Python
-    required: true
-  workflows:
-    description: Resultado do job CI - Workflows
+  ci:
+    description: Resultado da matriz CI (Commitlint, Python e Workflows)
     required: true
   release:
     description: Resultado do job CI - Release
@@ -24,8 +18,6 @@ runs:
           echo ""
           echo "| Etapa | Status |"
           echo "|-------|--------|"
-          echo "| Commitlint | ${{ inputs.commitlint }} |"
-          echo "| Python | ${{ inputs.python }} |"
-          echo "| Workflows | ${{ inputs.workflows }} |"
+          echo "| CI (Commitlint, Python, Workflows) | ${{ inputs.ci }} |"
           echo "| Release | ${{ inputs.release }} |"
         } >> "$GITHUB_STEP_SUMMARY"

@@ -16,45 +16,51 @@ permissions:
   contents: read
 
 jobs:
-  commitlint:
-    name: CI - Commitlint
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Obter codigo fonte
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-      - name: Commitlint | Commits
-        shell: bash
-        env:
-          COMMIT_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
-        run: make ci-commitlint
-      - name: Commitlint | Título do PR
-        if: github.event_name == 'pull_request'
-        shell: bash
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "$PR_TITLE" | make ci-commitlint COMMITLINT_PR_TITLE=1
-
-  python:
-    name: CI - Python
-    needs: [commitlint]
+  ci:
+    name: CI - ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: true
+      max-parallel: 1
+      matrix:
+        include:
+          - target: commitlint
+            name: Commitlint
+          - target: python
+            name: Python
+          - target: workflows
+            name: Workflows
     steps:
       - name: Obter codigo fonte
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
           fetch-tags: true
+
+      - name: Setup Node
+        if: matrix.target == 'commitlint'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Commitlint | Commits
+        if: matrix.target == 'commitlint'
+        shell: bash
+        env:
+          COMMIT_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+        run: make ci-commitlint
+      - name: Commitlint | Título do PR
+        if: matrix.target == 'commitlint' && github.event_name == 'pull_request'
+        shell: bash
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | make ci-commitlint COMMITLINT_PR_TITLE=1
+
       - name: Setup Python
+        if: matrix.target == 'python'
         uses: ./.github/actions/ci/setup-python
       - name: Cache QA
+        if: matrix.target == 'python'
         uses: actions/cache@v4
         with:
           path: |
@@ -65,18 +71,20 @@ jobs:
             qa-${{ runner.os }}-py31318-${{ hashFiles('app/requirements.txt', 'app/requirements-dev.txt') }}-
             qa-${{ runner.os }}-py31318-
       - name: Preparar PATH local
+        if: matrix.target == 'python'
         shell: bash
         run: |
           mkdir -p "$HOME/.local/bin"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Cache Gitleaks
         id: cache-gitleaks
+        if: matrix.target == 'python'
         uses: actions/cache@v4
         with:
           path: ~/.local/bin/gitleaks
           key: gitleaks-8.24.2-linux-x64
       - name: Instalar Gitleaks
-        if: steps.cache-gitleaks.outputs.cache-hit != 'true'
+        if: matrix.target == 'python' && steps.cache-gitleaks.outputs.cache-hit != 'true'
         shell: bash
         run: |
           GITLEAKS_VERSION="8.24.2"
@@ -85,22 +93,16 @@ jobs:
           mv /tmp/gitleaks "$HOME/.local/bin/gitleaks"
           chmod +x "$HOME/.local/bin/gitleaks"
       - name: Gates locais de python
+        if: matrix.target == 'python'
         run: make ci-python CI_PYTHON=python
 
-  workflows:
-    name: CI - Workflows
-    needs: [commitlint]
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Obter codigo fonte
-        uses: actions/checkout@v4
       - name: Workflows | Lint
+        if: matrix.target == 'workflows'
         uses: ./.github/actions/ci/workflows
 
   release:
     name: CI - Release
-    needs: [commitlint, python, workflows]
+    needs: [ci]
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -124,7 +126,7 @@ jobs:
 
   pipeline-summary:
     name: CI - Resumo
-    needs: [commitlint, python, workflows, release]
+    needs: [ci, release]
     if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -134,7 +136,5 @@ jobs:
       - name: Resumo | Pipeline
         uses: ./.github/actions/ci/pipeline-summary
         with:
-          commitlint: ${{ needs.commitlint.result }}
-          python: ${{ needs.python.result }}
-          workflows: ${{ needs.workflows.result }}
+          ci: ${{ needs.ci.result }}
           release: ${{ needs.release.result }}
