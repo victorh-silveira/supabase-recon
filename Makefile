@@ -3,12 +3,22 @@
 # ==============================================================================
 
 SHELL := /bin/bash
-APP_DIR=app
-PRE_COMMIT_CONFIG=linters/pre-commit-config.yaml
+PROJECT_TITLE := SUPABASE RECON
+APP_DIR := app
+PRE_COMMIT_CONFIG := linters/pre-commit-config.yaml
 
 PYTHON := $(shell if [ -x .venv/bin/python ]; then echo .venv/bin/python; elif command -v python3 >/dev/null 2>&1; then command -v python3; else echo python; fi)
 PYTHON_BIN_DIR := $(dir $(PYTHON))
 export PATH := $(PYTHON_BIN_DIR):$(PATH)
+CI_PYTHON ?= $(PYTHON)
+CI_WORKSPACE = $(CI_PYTHON) app/scripts/operations/clean_workspace.py
+
+QUALITY_PYPROJECT := app/pyproject.toml
+QUALITY_PYTHON_PIN := app/.python-version
+QUALITY_CLEAN_AREA := all
+QUALITY_GATE_TARGETS := \
+	gate-python-lint gate-python-validate gate-python-security gate-python-test gate-python-build \
+	gate-workflows-lint
 
 GREEN  := \033[1;32m
 YELLOW := \033[1;33m
@@ -19,41 +29,45 @@ RESET  := \033[0m
 
 .DEFAULT_GOAL := help
 
-.PHONY: help app-install app-lint app-test app-security app-run app-clean \
-        app-pre-commit app-pre-commit-run app-setup \
-        install lint test security run pre-commit
+.PHONY: help app-install app-run app-lint app-validate app-security app-test app-build app-clean \
+        app-setup app-pre-commit app-pre-commit-run \
+        install run lint validate security test build clean pre-commit \
+        ci-local ci-quality ci-commitlint ci-python ci-workflows $(QUALITY_GATE_TARGETS)
 
 help:
-	@echo "  ci-quality               - Executa os gates técnicos do pre-commit e do CI"
-	@echo "  ci-local                 - Executa todos os gates exigidos pelo CI"
-	@echo "  clean-workspace          - Executa uma etapa, por exemplo AREA=python STAGE=test"
-	@echo -e "$(BLUE)========================================================================$(RESET)"
-	@echo -e "$(GREEN)                     SUPABASE RECON - MENU DE AJUDA                     $(RESET)"
-	@echo -e "$(BLUE)========================================================================$(RESET)"
-	@echo -e "Uso: $(CYAN)make <comando>$(RESET)"
-	@echo -e ""
-	@echo -e "$(YELLOW)Python:$(RESET) $(PYTHON)"
-	@echo -e ""
-	@echo -e "$(YELLOW)App:$(RESET)"
-	@echo -e "  $(GREEN)app-install$(RESET)          - Pip (requirements + requirements-dev)"
-	@echo -e "  $(GREEN)app-run$(RESET)              - Executa o analyzer (ARGS=\"--url ...\")"
-	@echo -e "  $(GREEN)app-setup$(RESET)            - Install + hook commit-msg (crash-first)"
-	@echo -e "  $(GREEN)app-clean$(RESET)            - Limpa caches/artefatos locais"
-	@echo -e ""
-	@echo -e "$(YELLOW)Qualidade:$(RESET)"
-	@echo -e "  $(GREEN)app-lint$(RESET)             - Python | Lint + Validate (YAML/JSON no Python)"
-	@echo -e "  $(GREEN)app-security$(RESET)         - Bandit + pip-audit + Gitleaks obrigatorio"
-	@echo -e "  $(GREEN)app-test$(RESET)             - Testes + cobertura branch 100%"
-	@echo -e "  $(GREEN)app-pre-commit$(RESET)       - Instala hook commit-msg"
-	@echo -e "  $(GREEN)app-pre-commit-run$(RESET)   - Roda hooks crash-first no stage commit-msg"
-	@echo -e "$(BLUE)========================================================================$(RESET)"
+	@printf '$(BLUE)========================================================================$(RESET)\n'
+	@printf '$(GREEN)  $(PROJECT_TITLE) - MENU DE AJUDA$(RESET)\n'
+	@printf '$(BLUE)========================================================================$(RESET)\n'
+	@printf 'Uso: $(CYAN)make <comando>$(RESET)\n'
+	@printf '\n$(YELLOW)App:$(RESET)\n'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'app-install' 'Instala dependencias (requirements + requirements-dev)'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'app-run' 'Executa o analyzer (ARGS="--url ...")'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'app-setup' 'Instala dependencias e configura hooks Git'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'app-clean' 'Limpa caches e artefatos locais'
+	@printf '\n$(YELLOW)Qualidade & CI/CD:$(RESET)\n'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'app-lint' 'Python | Lint + YAML/JSON'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'app-validate' 'Validacao estrutural e tipagem'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'app-security' 'Bandit + pip-audit + Gitleaks obrigatorio'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'app-test' 'Testes + cobertura branch 100%'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'app-build' 'Valida empacotamento e build da aplicacao'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'app-pre-commit' 'Instala hooks pre-commit e commit-msg'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'app-pre-commit-run' 'Roda hooks crash-first no stage commit-msg'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'ci-quality' 'Executa os gates tecnicos do pre-commit e do CI'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'ci-local' 'Executa todos os gates exigidos pelo CI'
+	@printf '  $(GREEN)%-24s$(RESET) %s\n' 'clean-workspace' 'Executa uma etapa (ex: AREA=python STAGE=test)'
+	@printf '$(BLUE)========================================================================$(RESET)\n'
 
+# ------------------------------------------------------------------------------
+# App & Hooks
+# ------------------------------------------------------------------------------
 app-install:
 	$(PYTHON) -m pip install --upgrade pip
 	$(PYTHON) -m pip install -r $(APP_DIR)/requirements.txt -r $(APP_DIR)/requirements-dev.txt
 
 app-run:
 	$(PYTHON) run.py $(ARGS)
+
+app-setup: app-install app-pre-commit
 
 app-pre-commit:
 	chmod +x linters/git-hooks/bin/python linters/git-hooks/bin/resolve_venv_python.sh
@@ -65,22 +79,20 @@ app-pre-commit-run: ci-quality
 	$(PYTHON) -m pre_commit run --all-files -c $(PRE_COMMIT_CONFIG) \
 		--hook-stage commit-msg --commit-msg-filename .git/RECON_COMMITLINT_MSG
 
-app-setup: app-install app-pre-commit
-
+# Aliases de Compatibilidade
 install: app-install
-lint: app-lint
-test: app-test
-security: app-security
 run: app-run
+lint: app-lint
+validate: app-validate
+security: app-security
+test: app-test
+build: app-build
+clean: app-clean
 pre-commit: app-pre-commit
 
-.PHONY: app-validate app-build
-
-CI_PYTHON ?= $(PYTHON)
-CI_WORKSPACE = $(CI_PYTHON) app/scripts/operations/clean_workspace.py
-QUALITY_PYPROJECT := app/pyproject.toml
-QUALITY_PYTHON_PIN := app/.python-version
-QUALITY_GATE_TARGETS := gate-python-lint gate-python-security gate-python-test gate-python-validate gate-python-build gate-workflows-lint
+# ------------------------------------------------------------------------------
+# Quality Matrix & CI Gates
+# ------------------------------------------------------------------------------
 include linters/quality.mk
 
 COMMITLINT = npx --yes -p @commitlint/cli -p @commitlint/config-conventional commitlint --config linters/commitlint.config.mjs
@@ -92,6 +104,8 @@ ci-commitlint:
 		trap 'rm -f -- "$$message"' EXIT; \
 		printf '%s\n\n%s\n' "$$title" "Validação do assunto do pull request." > "$$message"; \
 		$(COMMITLINT) --edit "$$message"; \
+	elif [[ "$$COMMITLINT_STDIN" == 1 ]]; then \
+		$(COMMITLINT) --verbose; \
 	elif [[ -n "$$COMMIT_BASE" ]]; then \
 		$(COMMITLINT) --from "$$COMMIT_BASE" --to HEAD --verbose; \
 	else \
@@ -99,7 +113,7 @@ ci-commitlint:
 	fi
 
 ci-python: quality-parity
-	+@set -e; for gate in gate-python-lint gate-python-security gate-python-test gate-python-validate gate-python-build; do \
+	+@set -e; for gate in gate-python-lint gate-python-validate gate-python-security gate-python-test gate-python-build; do \
 		$(MAKE) --no-print-directory "$$gate"; \
 	done
 
@@ -111,14 +125,14 @@ ci-workflows:
 gate-python-lint: quality-python-version
 	$(CI_WORKSPACE) --area python --stage lint
 
+gate-python-validate: quality-python-version
+	$(CI_WORKSPACE) --area python --stage validate
+
 gate-python-security: quality-python-version
 	$(CI_WORKSPACE) --area python --stage security
 
 gate-python-test: quality-python-version
 	$(CI_WORKSPACE) --area python --stage test --coverage-fail-under 100
-
-gate-python-validate: quality-python-version
-	$(CI_WORKSPACE) --area python --stage validate
 
 gate-python-build: quality-python-version
 	$(CI_WORKSPACE) --area python --stage build
@@ -126,6 +140,5 @@ gate-python-build: quality-python-version
 gate-workflows-lint:
 	actionlint .github/workflows/ci.yml
 
-.PHONY: ci-local ci-quality ci-commitlint ci-python ci-workflows $(QUALITY_GATE_TARGETS)
 ci-local: ci-commitlint ci-python ci-workflows
 ci-quality: ci-python ci-workflows
