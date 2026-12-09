@@ -1,6 +1,6 @@
 # Supabase Recon Analyzer
 
-[![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white)](app/.python-version)
+[![Python](https://img.shields.io/badge/Python-3.13.18-3776AB?style=for-the-badge&logo=python&logoColor=white)](app/.python-version)
 [![Architecture](https://img.shields.io/badge/Architecture-DDD%20%7C%20Hexagonal-0A66C2?style=for-the-badge)](docs/arquitetura.md)
 [![Types](https://img.shields.io/badge/mypy-strict-2A6DB0?style=for-the-badge&logo=python&logoColor=white)](app/pyproject.toml)
 [![Lint](https://img.shields.io/badge/Ruff-lint%20%7C%20format-D7FF64?style=for-the-badge&logo=ruff&logoColor=black)](app/pyproject.toml)
@@ -14,6 +14,8 @@
 Ferramenta profissional de reconhecimento e mapeamento automatizado de segurança para aplicações modernas construídas com **Lovable** e **Supabase**. O analisador realiza engenharia reversa defensiva em bundles JavaScript compilados para descobrir infraestruturas de backend, endpoints de autenticação, tabelas expostas e configurações de API.
 
 ---
+
+Consulte o [índice da documentação técnica](docs/README.md).
 
 ## Funcionalidades
 
@@ -50,7 +52,7 @@ Consulte os guias detalhados:
 ## Instalação e Operação via WSL Linux
 
 ### Pré-requisitos
-- Python 3.14+
+- Python 3.13.18
 - Ambiente de execução sob **WSL Linux**
 
 ### Configuração Inicial

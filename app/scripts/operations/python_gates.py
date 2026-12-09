@@ -25,11 +25,11 @@ def _module_root(module_name: str) -> str | None:
 
 
 def stage_lint() -> None:
-    print("\n>>> Executando: Ruff Check (auto-fix)")
-    fix_cmd = [sys.executable, "-m", "ruff", "check", "--fix", "."]
+    print("\n>>> Executando: Ruff Check")
+    fix_cmd = [sys.executable, "-m", "ruff", "check", "."]
     print(f"Command: {' '.join(fix_cmd)}")
     subprocess.run(fix_cmd, check=True, text=True, cwd=APP_ROOT)
-    run_tool("ruff", ["format", "."], "Ruff Format")
+    run_tool("ruff", ["format", "--check", "."], "Ruff Format")
     run_tool("interrogate", ["-vv", "src"], "Interrogate Docstrings")
     run_tool("vulture", [], "Vulture Dead Code Detection")
     stage_yaml_lint()
@@ -97,10 +97,18 @@ def stage_security() -> None:
     run_tool("pip_audit", ignore_args, "Pip-audit Vulnerability Scan")
     gitleaks = shutil.which("gitleaks")
     if gitleaks is None:
-        print("[OK] Gitleaks nao encontrado no PATH; pulado")
-        return
+        fail("[ERRO] Gitleaks obrigatório no PATH.")
     run_command(
-        [gitleaks, "detect", "--source", str(REPO_ROOT), "--verbose", "--redact"],
+        [
+            gitleaks,
+            "detect",
+            "--source",
+            str(REPO_ROOT),
+            "--verbose",
+            "--redact",
+            "--config",
+            str(REPO_ROOT / ".gitleaks.toml"),
+        ],
         "Gitleaks",
         cwd=REPO_ROOT,
     )
@@ -134,19 +142,10 @@ def stage_clean() -> None:
         except OSError as exc:
             print(f"Erro ao remover {path}: {exc}")
 
-    for scan_root in (APP_ROOT, REPO_ROOT):
-        for path in scan_root.rglob("__pycache__"):
-            if path.is_dir():
-                safe_remove(path)
-        for ext in ("*.pyc", "*.pyo", "*.pyd"):
-            for path in scan_root.rglob(ext):
-                if path.is_file():
-                    safe_remove(path)
+    for source in (SRC_ROOT, APP_ROOT / "tests", APP_ROOT / "scripts"):
+        for path in source.rglob("__pycache__"):
+            safe_remove(path)
     for name in (".pytest_cache", ".ruff_cache", ".coverage", "htmlcov", "dist", "build", ".mypy_cache"):
         candidate = APP_ROOT / name
-        if candidate.exists():
-            safe_remove(candidate)
-    for name in ("data", "logs"):
-        candidate = REPO_ROOT / name
         if candidate.exists():
             safe_remove(candidate)

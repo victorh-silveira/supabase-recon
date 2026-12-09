@@ -24,6 +24,9 @@ RESET  := \033[0m
         install lint test security run pre-commit
 
 help:
+	@echo "  ci-quality               - Executa os gates técnicos do pre-commit e do CI"
+	@echo "  ci-local                 - Executa todos os gates exigidos pelo CI"
+	@echo "  clean-workspace          - Executa uma etapa, por exemplo AREA=python STAGE=test"
 	@echo -e "$(BLUE)========================================================================$(RESET)"
 	@echo -e "$(GREEN)                     SUPABASE RECON - MENU DE AJUDA                     $(RESET)"
 	@echo -e "$(BLUE)========================================================================$(RESET)"
@@ -39,7 +42,7 @@ help:
 	@echo -e ""
 	@echo -e "$(YELLOW)Qualidade:$(RESET)"
 	@echo -e "  $(GREEN)app-lint$(RESET)             - Python | Lint + Validate (YAML/JSON no Python)"
-	@echo -e "  $(GREEN)app-security$(RESET)         - Bandit + pip-audit + Gitleaks (se no PATH)"
+	@echo -e "  $(GREEN)app-security$(RESET)         - Bandit + pip-audit + Gitleaks obrigatorio"
 	@echo -e "  $(GREEN)app-test$(RESET)             - Testes + cobertura branch 100%"
 	@echo -e "  $(GREEN)app-pre-commit$(RESET)       - Instala hook commit-msg"
 	@echo -e "  $(GREEN)app-pre-commit-run$(RESET)   - Roda hooks crash-first no stage commit-msg"
@@ -49,27 +52,14 @@ app-install:
 	$(PYTHON) -m pip install --upgrade pip
 	$(PYTHON) -m pip install -r $(APP_DIR)/requirements.txt -r $(APP_DIR)/requirements-dev.txt
 
-app-lint:
-	$(PYTHON) $(APP_DIR)/scripts/operations/clean_workspace.py --area python --stage lint
-	$(PYTHON) $(APP_DIR)/scripts/operations/clean_workspace.py --area python --stage validate
-
-app-test:
-	$(PYTHON) $(APP_DIR)/scripts/operations/clean_workspace.py --area python --stage test
-
-app-security:
-	$(PYTHON) $(APP_DIR)/scripts/operations/clean_workspace.py --area python --stage security
-
-app-clean:
-	$(PYTHON) $(APP_DIR)/scripts/operations/clean_workspace.py --area python --stage clean
-
 app-run:
 	$(PYTHON) run.py $(ARGS)
 
 app-pre-commit:
 	chmod +x linters/git-hooks/bin/python linters/git-hooks/bin/resolve_venv_python.sh
-	$(PYTHON) -m pre_commit install --hook-type commit-msg --config $(PRE_COMMIT_CONFIG)
+	$(PYTHON) -m pre_commit install --hook-type pre-commit --hook-type commit-msg --config $(PRE_COMMIT_CONFIG)
 
-app-pre-commit-run:
+app-pre-commit-run: ci-quality
 	chmod +x linters/git-hooks/bin/python linters/git-hooks/bin/resolve_venv_python.sh
 	@printf '%s\n' 'chore(repo): validacao local dos hooks' > .git/RECON_COMMITLINT_MSG
 	$(PYTHON) -m pre_commit run --all-files -c $(PRE_COMMIT_CONFIG) \
@@ -83,3 +73,44 @@ test: app-test
 security: app-security
 run: app-run
 pre-commit: app-pre-commit
+
+.PHONY: app-validate app-build
+
+CI_PYTHON ?= $(PYTHON)
+CI_WORKSPACE = $(CI_PYTHON) app/scripts/operations/clean_workspace.py
+QUALITY_PYPROJECT := app/pyproject.toml
+QUALITY_PYTHON_PIN := app/.python-version
+QUALITY_GATE_TARGETS := gate-python-lint gate-python-security gate-python-test gate-python-validate gate-python-build gate-workflows-lint
+include linters/quality.mk
+
+ci-python: quality-parity
+	+@set -e; for gate in gate-python-lint gate-python-security gate-python-test gate-python-validate gate-python-build; do \
+		$(MAKE) --no-print-directory "$$gate"; \
+	done
+
+ci-workflows:
+	+@set -e; for gate in gate-workflows-lint; do \
+		$(MAKE) --no-print-directory "$$gate"; \
+	done
+
+gate-python-lint: quality-python-version
+	$(CI_WORKSPACE) --area python --stage lint
+
+gate-python-security: quality-python-version
+	$(CI_WORKSPACE) --area python --stage security
+
+gate-python-test: quality-python-version
+	$(CI_WORKSPACE) --area python --stage test --coverage-fail-under 100
+
+gate-python-validate: quality-python-version
+	$(CI_WORKSPACE) --area python --stage validate
+
+gate-python-build: quality-python-version
+	$(CI_WORKSPACE) --area python --stage build
+
+gate-workflows-lint:
+	actionlint .github/workflows/ci.yml
+
+.PHONY: ci-local ci-quality ci-python ci-workflows $(QUALITY_GATE_TARGETS)
+ci-local: ci-python ci-workflows
+ci-quality: ci-python ci-workflows

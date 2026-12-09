@@ -13,7 +13,7 @@ Políticas de governança, gestão de dependências e prevenção contra pacotes
 
 ## 2. Pinagem e Compatibilidade
 
-- Suporte primário e canônico para **Python 3.14+**.
+- Suporte primário e canônico para **Python 3.13.18**.
 - Todos os pacotes declarados nos manifestos devem conter pinagem estrita de versão (ex.: `requests==2.32.3`).
 
 ---

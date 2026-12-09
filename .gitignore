@@ -1,49 +1,69 @@
-# === Python (Caches e Artefatos) ===
-__pycache__/
-.pytest_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-*.py[cod]
-*$py.class
-*.log
-
-# === Ambiente Virtual e Segredos ===
+# Ambientes, segredos e dependências locais
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.example.*
 .venv/
+.venv-*/
 venv/
 env/
-.env
-build/
-dist/
+node_modules/
+
+# Caches, cobertura e artefatos de build
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg
 *.egg-info/
-
-# === Saídas do Projeto (DDD Output) ===
-# Ignora os resultados das análises para não poluir o repositório
-output/
-
-# === Configurações e Estado ===
-# Mantendo o padrão de permitir arquivos de configuração base
-!config/settings.json
-
-# Pasta de dados temporários ou cache de análise
-data/
-
-# === Cache de Ferramentas ===
+.eggs/
 .cache/
 .pre-commit/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+build/
+dist/
 
-# === IDEs e Editores ===
+# Logs locais
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editores e sistema operacional
+.idea/
 .vscode/*
 !.vscode/settings.json
-.idea/
-.DS_Store
-Thumbs.db
-desktop.ini
 *.swp
 *.swo
+.DS_Store
+desktop.ini
+Thumbs.db
+ehthumbs.db
 
-# === Ferramentas de IA (Caches Locais) ===
-.gemini/
-.antigravity/
+# Harness local e arquivos compartilhados
 .agent/
-!.agents/
+.antigravity/
+.cursor/
+.gemini/
+.agents/*
+!.agents/agents/
+!.agents/agents/**
+!.agents/rules/
+!.agents/rules/**
+!.agents/skills/
+!.agents/skills/**
+!.agents/mcp.json
+
+# Exceções do projeto
+# Dados e relatórios locais
+data/
+output/
+!config/settings.json

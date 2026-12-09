@@ -1,32 +1,63 @@
-# === Controle de Quebra de Linha (Normalização) ===
-
-# Forçar LF para todos os arquivos de texto e código (Padrão Linux/Unix)
-* text eol=lf
-
-# Scripts de execução Batch precisam de CRLF para rodar corretamente no Windows
+# Texto e quebra de linha
+* text=auto eol=lf
 *.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
 
-# === Identificação de Tipos de Arquivo ===
+# Código, configuração e documentação
+*.css text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.mdc text eol=lf
+*.mk text eol=lf
+*.mjs text eol=lf
+*.properties text eol=lf
+*.py text eol=lf
+*.rs text eol=lf
+*.sh text eol=lf
+*.sql text eol=lf
+*.toml text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.txt text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.python-version text eol=lf
+Makefile text eol=lf
 
-*.py text
-*.json text
-*.toml text
-*.yaml text
-*.yml text
-*.md text
-*.txt text
-*.mjs text
-.python-version text
-.pre-commit-config.yaml text
-
-# === Dados e Estado (Tratamento Especial) ===
-# Impedir que o Git tente "corrigir" o JSON de estado, tratando-o como binário puro
-data/state.json -text
-
-# === Arquivos Binários e Assets ===
-*.png binary
-*.jpg binary
+# Binários e assets
+*.arrow binary
+*.bin binary
+*.db binary
+*.dll binary
+*.feather binary
+*.gif binary
+*.gz binary
 *.ico binary
-
-# Cache de ferramentas (Evita corrupção de arquivos de cache do Ruff)
+*.jar binary
+*.jpeg binary
+*.jpg binary
+*.onnx binary
+*.parquet binary
+*.pdf binary
+*.pickle binary
+*.pkl binary
+*.png binary
+*.pt binary
+*.pth binary
+*.pyd binary
+*.safetensors binary
+*.so binary
+*.sqlite binary
+*.sqlite3 binary
+*.webp binary
+*.whl binary
+*.zip binary
 .ruff_cache/** binary
+
+# Exceções do projeto
+# Estado de análise local
+data/state.json -text

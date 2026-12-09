@@ -24,4 +24,4 @@ runs:
         chmod +x "$HOME/.local/bin/actionlint"
     - name: Workflows | Lint
       shell: bash
-      run: actionlint .github/workflows/ci.yml
+      run: make ci-workflows

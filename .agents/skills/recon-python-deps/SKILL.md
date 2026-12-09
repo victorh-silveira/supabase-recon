@@ -2,7 +2,7 @@
 name: recon-python-deps
 description: >-
   Auditoria, atualização e resolução de vulnerabilidades em dependências Python (requirements.txt, requirements-dev.txt).
-  Use quando adicionar/remover pacotes, resolver alertas do pip-audit ou atualizar dependências para Python 3.14+.
+  Use quando adicionar/remover pacotes, resolver alertas do pip-audit ou atualizar dependências para Python 3.13.18.
 ---
 
 # Procedimento: Gestão de Dependências Python

@@ -1,5 +1,5 @@
 ---
-description: Governança de Dependências Python — pinagem estrita, compatibilidade Python 3.14+ e auditoria com pip-audit
+description: Governança de Dependências Python — pinagem estrita, compatibilidade Python 3.13.18 e auditoria com pip-audit
 alwaysApply: true
 ---
 
@@ -8,7 +8,7 @@ alwaysApply: true
 Governança do ecossistema de bibliotecas e ferramentas da aplicação.
 
 ## 1. Princípios
-- Suporte canônico garantido para **Python 3.14+**.
+- Suporte canônico garantido para **Python 3.13.18**.
 - Divisão explícita entre pacotes de produção (`app/requirements.txt`) e ferramentas de desenvolvimento/qualidade (`app/requirements-dev.txt`).
 - Pinagem estrita de versões para reprodutibilidade determinística.
 

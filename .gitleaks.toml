@@ -1,6 +1,12 @@
+title = "supabase-recon - Gitleaks"
+
+[extend]
+useDefault = true
+
 [allowlist]
+description = "Exceções locais mantidas para exemplos, fixtures ou artefatos"
 paths = [
-    "docs/arquitetura.md",
-    "README.md",
-    "app/tests/.*",
+    '''docs/arquitetura.md''',
+    '''README.md''',
+    '''app/tests/.*''',
 ]
