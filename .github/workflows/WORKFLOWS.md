@@ -30,7 +30,7 @@ Python e Workflows em paralelo. Steps do Python sao sequenciais (crash-first). R
 
 | Workflow | Gatilho | Uso |
 |----------|---------|-----|
-| [ci.yml](workflows/ci.yml) | push `main`, manual | CI + release |
+| [ci.yml](ci.yml) | push `main`, manual | CI + release |
 
 ## Composite actions
 
@@ -43,6 +43,6 @@ Python e Workflows em paralelo. Steps do Python sao sequenciais (crash-first). R
 └── shared/pipeline-summary/
 ```
 
-O step `Workflows | Lint` (actionlint) analisa apenas [`.github/workflows/ci.yml`](workflows/ci.yml). O arquivo em `workflows/templates/` e markdown de anuncio, nao um workflow.
+O step `Workflows | Lint` (actionlint) analisa apenas [`.github/workflows/ci.yml`](ci.yml). O arquivo em `workflows/templates/` e markdown de anuncio, nao um workflow.
 
-Documentacao: [docs/engineering-ci-release.md](../docs/engineering-ci-release.md).
+Documentacao: [docs/engineering-ci-release.md](../../docs/engineering-ci-release.md).
