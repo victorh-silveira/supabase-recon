@@ -1,3 +1,9 @@
+## [1.1.8](https://github.com/victorh-silveira/supabase-recon/compare/v1.1.7...v1.1.8) (2026-12-09)
+
+### Correções
+
+* **repo:** alinhar harness e gates de qualidade ([8ae54ab](https://github.com/victorh-silveira/supabase-recon/commit/8ae54ab62075af546ded7c1696bea363832ec035))
+
 ## [1.1.7](https://github.com/victorh-silveira/supabase-recon/compare/v1.1.6...v1.1.7) (2026-12-01)
 
 ### Correções
