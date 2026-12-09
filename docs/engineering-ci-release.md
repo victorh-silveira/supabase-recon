@@ -7,7 +7,7 @@ Diretrizes para esteiras do GitHub Actions, convenção de commits e versionamen
 ## 1. Fluxo de Integração Contínua (`.github/workflows/ci.yml`)
 
 A esteira do GitHub Actions dispara em pull requests e pushes na branch `main`:
-1. **Ambiente**: Execução em container Ubuntu com Python 3.14.
+1. **Ambiente**: Execução em container Ubuntu com Python 3.13.18.
 2. **Quality Gates**:
    - `lint`: Verificação com `ruff`, `flake8` e `black`.
    - `validate`: Validação estrutural de arquivos YAML e JSON.

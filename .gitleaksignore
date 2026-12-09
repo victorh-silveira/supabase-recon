@@ -1,0 +1,7 @@
+# Constantes sintéticas nas versões históricas de dois testes unitários.
+011c1a9f7eab43d1b84b350a4a0f23c8ff46a5e9:tests/unit/application/test_analyze_application.py:generic-api-key:69
+011c1a9f7eab43d1b84b350a4a0f23c8ff46a5e9:tests/unit/domain/services/test_bundle_parser.py:generic-api-key:18
+011c1a9f7eab43d1b84b350a4a0f23c8ff46a5e9:tests/unit/domain/services/test_bundle_parser.py:generic-api-key:21
+2a9f8069f427a12cc9c690f1fed03ec32ff53ce5:tests/unit/application/test_analyze_application.py:generic-api-key:69
+2a9f8069f427a12cc9c690f1fed03ec32ff53ce5:tests/unit/domain/services/test_bundle_parser.py:generic-api-key:18
+2a9f8069f427a12cc9c690f1fed03ec32ff53ce5:tests/unit/domain/services/test_bundle_parser.py:generic-api-key:21

@@ -1,13 +1,13 @@
 # Guia de Desenvolvimento Python e Operações
 
-Diretrizes práticas para desenvolvimento, execução e manutenção do código em Python 3.14+.
+Diretrizes práticas para desenvolvimento, execução e manutenção do código em Python 3.13.18.
 
 ---
 
 ## 1. Ambiente e Runtime
 
 - **Ambiente de Desenvolvimento**: Terminal e scripts executados obrigatoriamente sob **WSL Linux**.
-- **Versão do Python**: Python 3.14+.
+- **Versão do Python**: Python 3.13.18.
 - **Virtualenv**: Ambiente virtual recomendado em `.venv` isolado na raiz do repositório.
 
 ---

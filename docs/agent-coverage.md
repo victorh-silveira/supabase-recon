@@ -11,6 +11,7 @@ O harness canônico universal reside em [`.agents/`](../.agents/) e é **version
 
 | Superfície | Documento de Referência | Regra Canônica (`.agents/rules/`) | Habilidade Operacional (`.agents/skills/`) |
 |---|---|---|---|
+| Engenharia por camada | [Contrato do projeto](../AGENTS.md) | `engenharia-senior.mdc` | `validacao-por-camada` |
 | Doutrina e Ética LLM | [llm-doctrine.md](llm-doctrine.md) | `recon-llm-doctrine.mdc` | `recon-surface-sync` |
 | Perfil Sênior de Engenharia | [engineering-senior-profile.md](engineering-senior-profile.md) | `recon-senior-profile.mdc` | `recon-senior-appsec` |
 | Personas e Agentes | [agents/README.md](agents/README.md) | `recon-senior-profile.mdc` | `recon-course-senior` |
@@ -57,3 +58,23 @@ O harness canônico universal reside em [`.agents/`](../.agents/) e é **version
 
 Todas as regras em `.agents/rules/*.mdc` declaram obrigatoriamente `alwaysApply: true`.
 A integridade desta matriz e a existência física de todos os artefatos mapeados são validadas de forma determinística por testes em `app/tests/unit/test_agent_coverage_matrix.py`.
+
+## Perfis de engenharia
+
+O [catálogo em AGENTS.md](../AGENTS.md#perfis-e-fluxo-de-trabalho) relaciona responsabilidades e stacks locais. A [regra comum](../.agents/rules/engenharia-senior.mdc) e a [skill de validação](../.agents/skills/validacao-por-camada/SKILL.md) orientam a verificação por camada.
+
+O [CI/CD-Senior](../.agents/agents/ci-cd-senior.md) verifica a paridade entre `make ci-local` e os jobs obrigatórios do GitHub Actions.
+
+## Execução do CI local
+
+A triagem do Gitleaks confirmou seis ocorrências de constantes sintéticas em dois testes unitários históricos. As mesmas constantes permanecem nos testes atuais. O arquivo [`.gitleaksignore`](../.gitleaksignore) registra apenas os seis fingerprints históricos correspondentes.
+
+Para executar uma única etapa do runner, use `make clean-workspace AREA=python STAGE=test`. O Makefile resolve o caminho do script no projeto.
+
+Na raiz do projeto, execute `make ci-local` em WSL/Linux. Cada job remoto chama o mesmo alvo de área disponível no Makefile. Para reproduzir apenas o job Python, execute `make ci-python`. A variável `CI_PYTHON` permite indicar o executável do ambiente. O verificador de paridade bloqueia divergências entre o conjunto local e as dependências da publicação.
+
+Use um ambiente Python isolado com as dependências de `app/requirements.txt` e `app/requirements-dev.txt`. O gate de segurança audita os pacotes instalados nesse ambiente e exige Gitleaks. O gate de workflows exige actionlint.
+
+Os alvos `app-lint`, `app-validate`, `app-security`, `app-test` e `app-build` chamam a mesma matriz de gates que os jobs do GitHub Actions. A matriz fica no `Makefile` e o contrato comum em `linters/quality.mk`. Uma etapa isolada pode ser executada com `make clean-workspace AREA=python STAGE=test`.
+
+O hook de pre-commit executa `make ci-quality` em todo commit. O hook de commit-msg valida a mensagem. Use `make app-clean` para limpar o workspace explicitamente.

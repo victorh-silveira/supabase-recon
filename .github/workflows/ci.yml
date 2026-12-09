@@ -3,18 +3,8 @@ name: CI
 on:
   push:
     branches: [main]
-    paths:
-      - ".github/**"
-      - ".pre-commit-config.yaml"
-      - ".yamllint.yaml"
-      - ".vscode/**"
-      - "linters/**"
-      - "Makefile"
-      - "README.md"
-      - "docs/**"
-      - "config/**"
-      - "app/**"
-      - "run.py"
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -43,10 +33,10 @@ jobs:
           path: |
             app/.mypy_cache
             ~/.cache/pip-audit
-          key: qa-${{ runner.os }}-py314-${{ hashFiles('app/requirements.txt', 'app/requirements-dev.txt') }}-${{ github.sha }}
+          key: qa-${{ runner.os }}-py31318-${{ hashFiles('app/requirements.txt', 'app/requirements-dev.txt') }}-${{ github.sha }}
           restore-keys: |
-            qa-${{ runner.os }}-py314-${{ hashFiles('app/requirements.txt', 'app/requirements-dev.txt') }}-
-            qa-${{ runner.os }}-py314-
+            qa-${{ runner.os }}-py31318-${{ hashFiles('app/requirements.txt', 'app/requirements-dev.txt') }}-
+            qa-${{ runner.os }}-py31318-
       - name: Preparar PATH local
         shell: bash
         run: |
@@ -67,21 +57,8 @@ jobs:
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp
           mv /tmp/gitleaks "$HOME/.local/bin/gitleaks"
           chmod +x "$HOME/.local/bin/gitleaks"
-      - name: Python | Lint
-        shell: bash
-        run: python app/scripts/operations/clean_workspace.py --area python --stage lint
-      - name: Python | Seguranca
-        shell: bash
-        run: python app/scripts/operations/clean_workspace.py --area python --stage security
-      - name: Python | Testes
-        shell: bash
-        run: python app/scripts/operations/clean_workspace.py --area python --stage test --coverage-fail-under 100
-      - name: Python | Validate
-        shell: bash
-        run: python app/scripts/operations/clean_workspace.py --area python --stage validate
-      - name: Python | Build
-        shell: bash
-        run: python app/scripts/operations/clean_workspace.py --area python --stage build
+      - name: Gates locais de python
+        run: make ci-python CI_PYTHON=python
 
   workflows:
     name: CI - Workflows
