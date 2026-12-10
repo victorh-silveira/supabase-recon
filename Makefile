@@ -7,7 +7,7 @@ PROJECT_TITLE := SUPABASE RECON
 APP_DIR := app
 PRE_COMMIT_CONFIG := linters/pre-commit-config.yaml
 
-PYTHON := $(shell if [ -x .venv/bin/python ]; then echo .venv/bin/python; elif command -v python3 >/dev/null 2>&1; then command -v python3; else echo python; fi)
+PYTHON := $(shell if [ -x "$(CURDIR)/.venv/bin/python" ]; then echo "$(CURDIR)/.venv/bin/python"; elif command -v python3 >/dev/null 2>&1; then command -v python3; else echo python; fi)
 PYTHON_BIN_DIR := $(dir $(PYTHON))
 export PATH := $(PYTHON_BIN_DIR):$(PATH)
 CI_PYTHON ?= $(PYTHON)

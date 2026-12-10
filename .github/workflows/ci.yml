@@ -1,116 +1,149 @@
 name: CI
-
 on:
   push:
-    branches: [main]
+    branches:
+    - main
   pull_request:
-    branches: [main]
-    types: [opened, reopened, synchronize, edited]
-  workflow_dispatch:
-
+    branches:
+    - main
+    types:
+    - opened
+    - reopened
+    - synchronize
+    - edited
+  workflow_dispatch: null
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-
 permissions:
   contents: read
-
 jobs:
   commitlint:
     name: CI - Commitlint
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Obter codigo fonte
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-      - name: Commitlint | Commits
-        shell: bash
-        env:
-          COMMIT_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
-        run: make ci-commitlint
-      - name: Commitlint | Título do PR
-        if: github.event_name == 'pull_request'
-        shell: bash
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "$PR_TITLE" | make ci-commitlint COMMITLINT_PR_TITLE=1
-
+    - name: Obter codigo fonte
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+    - name: Commitlint | Commits
+      shell: bash
+      env:
+        COMMIT_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}',
+          github.base_ref) || '' }}
+      run: make ci-commitlint
+    - name: Commitlint | Título do PR
+      if: github.event_name == 'pull_request'
+      shell: bash
+      env:
+        PR_TITLE: ${{ github.event.pull_request.title }}
+      run: printf '%s\n' "$PR_TITLE" | make ci-commitlint COMMITLINT_PR_TITLE=1
   python:
     name: CI - Python
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - name: Obter codigo fonte
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          fetch-tags: true
-      - name: Setup Python
-        uses: ./.github/actions/ci/setup-python
-      - name: Cache QA
-        uses: actions/cache@v4
-        with:
-          path: |
-            app/.mypy_cache
-            ~/.cache/pip-audit
-          key: qa-${{ runner.os }}-py31318-${{ hashFiles('app/requirements.txt', 'app/requirements-dev.txt') }}-${{ github.sha }}
-          restore-keys: |
-            qa-${{ runner.os }}-py31318-${{ hashFiles('app/requirements.txt', 'app/requirements-dev.txt') }}-
-            qa-${{ runner.os }}-py31318-
-      - name: Preparar PATH local
-        shell: bash
-        run: |
-          mkdir -p "$HOME/.local/bin"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - name: Cache Gitleaks
-        id: cache-gitleaks
-        uses: actions/cache@v4
-        with:
-          path: ~/.local/bin/gitleaks
-          key: gitleaks-8.24.2-linux-x64
-      - name: Instalar Gitleaks
-        if: steps.cache-gitleaks.outputs.cache-hit != 'true'
-        shell: bash
-        run: |
-          GITLEAKS_VERSION="8.24.2"
-          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o /tmp/gitleaks.tar.gz
-          tar -xzf /tmp/gitleaks.tar.gz -C /tmp
-          mv /tmp/gitleaks "$HOME/.local/bin/gitleaks"
-          chmod +x "$HOME/.local/bin/gitleaks"
-      - name: Gates locais de python
-        run: make ci-python CI_PYTHON=python
+    - name: Obter codigo fonte
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        fetch-tags: true
+    - name: Setup Python
+      uses: ./.github/actions/ci/setup-python
+    - name: Cache QA
+      uses: actions/cache@v4
+      with:
+        path: 'app/.mypy_cache
 
+          ~/.cache/pip-audit
+
+          '
+        key: qa-${{ runner.os }}-py31318-${{ hashFiles('app/requirements.txt', 'app/requirements-dev.txt')
+          }}-${{ github.sha }}
+        restore-keys: 'qa-${{ runner.os }}-py31318-${{ hashFiles(''app/requirements.txt'',
+          ''app/requirements-dev.txt'') }}-
+
+          qa-${{ runner.os }}-py31318-
+
+          '
+    - name: Preparar PATH local
+      shell: bash
+      run: 'mkdir -p "$HOME/.local/bin"
+
+        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+        '
+    - name: Cache Gitleaks
+      id: cache-gitleaks
+      uses: actions/cache@v4
+      with:
+        path: ~/.local/bin/gitleaks
+        key: gitleaks-8.24.2-linux-x64
+    - name: Instalar Gitleaks
+      if: steps.cache-gitleaks.outputs.cache-hit != 'true'
+      shell: bash
+      run: "GITLEAKS_VERSION=\"8.24.2\"\nbase_url=\"https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}\"\
+        \ncurl -sSL \"${base_url}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz\"\
+        \ \\\n  -o /tmp/gitleaks.tar.gz\ntar -xzf /tmp/gitleaks.tar.gz -C /tmp\nmv\
+        \ /tmp/gitleaks \"$HOME/.local/bin/gitleaks\"\nchmod +x \"$HOME/.local/bin/gitleaks\"\
+        \n"
+    - name: Python | Parity
+      run: make quality-parity CI_PYTHON=python
+    - name: Python | Lint
+      run: make gate-python-lint CI_PYTHON=python
+    - name: Python | Validate
+      run: make gate-python-validate CI_PYTHON=python
+    - name: Python | Security
+      run: make gate-python-security CI_PYTHON=python
+    - name: Python | Test
+      run: make gate-python-test CI_PYTHON=python
+    - name: Python | Build
+      run: make gate-python-build CI_PYTHON=python
   workflows:
     name: CI - Workflows
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Obter codigo fonte
-        uses: actions/checkout@v4
-      - name: Workflows | Lint
-        uses: ./.github/actions/ci/workflows
+    - name: Obter codigo fonte
+      uses: actions/checkout@v4
+    - name: Workflows | Lint
+      uses: ./.github/actions/ci/workflows
 
   release:
     name: CI - Release
     needs: [commitlint, python, workflows]
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.event.head_commit != null &&
+      !contains(github.event.head_commit.message, 'Merge branch') &&
+      !contains(github.event.head_commit.message, 'merge origin/')))
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
       issues: write
+    outputs:
+      tag: ${{ steps.after_tag.outputs.tag }}
+      published: ${{ steps.after_tag.outputs.published }}
     steps:
       - name: Obter codigo fonte
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
           fetch-tags: true
+      - name: Release | Baseline
+        id: before_tag
+        shell: bash
+        run: |
+          git fetch --tags --force
+          BEFORE="$(git describe --tags --abbrev=0 2>/dev/null || echo __none__)"
+          echo "tag=${BEFORE}" >> "$GITHUB_OUTPUT"
       - name: Release | Tags
         uses: ./.github/actions/ci/sync-tags
         with:
@@ -119,20 +152,53 @@ jobs:
         uses: ./.github/actions/ci/release
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Release | Status
+        id: after_tag
+        shell: bash
+        run: |
+          git fetch origin main --tags --force
+          NEW="$(git describe --tags --abbrev=0 2>/dev/null || echo __none__)"
+          echo "tag=${NEW}" >> "$GITHUB_OUTPUT"
+          if [ "${{ steps.before_tag.outputs.tag }}" != "$NEW" ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publicação | Resumo
+        shell: bash
+        env:
+          VERSAO_PUBLICADA: ${{ steps.after_tag.outputs.published }}
+          VERSAO_TAG: ${{ steps.after_tag.outputs.tag }}
+        run: |
+          {
+            echo '## Publicação da versão'
+            echo ''
+            if [ "$VERSAO_PUBLICADA" = 'true' ]; then
+              echo 'Resultado: nova versão publicada.'
+              printf 'Versão: %s\n' "$VERSAO_TAG"
+            else
+              echo 'Resultado: nenhuma versão nova foi publicada.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
 
   pipeline-summary:
     name: CI - Resumo
-    needs: [commitlint, python, workflows, release]
-    if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    needs:
+    - commitlint
+    - python
+    - workflows
+    - release
+    if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Obter codigo fonte
-        uses: actions/checkout@v4
-      - name: Resumo | Pipeline
-        uses: ./.github/actions/shared/pipeline-summary
-        with:
-          commitlint: ${{ needs.commitlint.result }}
-          python: ${{ needs.python.result }}
-          workflows: ${{ needs.workflows.result }}
-          release: ${{ needs.release.result }}
+    - name: Obter codigo fonte
+      uses: actions/checkout@v4
+    - name: Resumo | Pipeline
+      uses: ./.github/actions/shared/pipeline-summary
+      with:
+        commitlint: ${{ needs.commitlint.result }}
+        python: ${{ needs.python.result }}
+        workflows: ${{ needs.workflows.result }}
+        release: ${{ needs.release.result }}
