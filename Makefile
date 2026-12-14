@@ -5,7 +5,7 @@
 SHELL := /bin/bash
 PROJECT_TITLE := SUPABASE RECON
 APP_DIR := app
-PRE_COMMIT_CONFIG := linters/pre-commit-config.yaml
+PRE_COMMIT_CONFIG := .pre-commit-config.yaml
 
 PYTHON := $(shell if [ -x "$(CURDIR)/.venv/bin/python" ]; then echo "$(CURDIR)/.venv/bin/python"; elif command -v python3 >/dev/null 2>&1; then command -v python3; else echo python; fi)
 PYTHON_BIN_DIR := $(dir $(PYTHON))
@@ -15,10 +15,11 @@ CI_WORKSPACE = $(CI_PYTHON) app/scripts/operations/clean_workspace.py
 
 QUALITY_PYPROJECT := app/pyproject.toml
 QUALITY_PYTHON_PIN := app/.python-version
-QUALITY_CLEAN_AREA := all
+QUALITY_CLEAN_AREA := python
 QUALITY_GATE_TARGETS := \
 	gate-python-lint gate-python-validate gate-python-security gate-python-test gate-python-build \
-	gate-workflows-lint
+	gate-scripts-lint gate-scripts-validate gate-scripts-security gate-scripts-test gate-scripts-build \
+	gate-github-lint gate-github-validate gate-github-security gate-github-test gate-github-build
 
 GREEN  := \033[1;32m
 YELLOW := \033[1;33m
@@ -32,7 +33,7 @@ RESET  := \033[0m
 .PHONY: help app-install app-run app-lint app-validate app-security app-test app-build app-clean \
         app-setup app-pre-commit app-pre-commit-run \
         install run lint validate security test build clean pre-commit \
-        ci-local ci-quality ci-commitlint ci-python ci-workflows $(QUALITY_GATE_TARGETS)
+        ci-local ci-quality ci-commitlint ci-python ci-scripts ci-github ci-workflows $(QUALITY_GATE_TARGETS)
 
 help:
 	@printf '$(BLUE)========================================================================$(RESET)\n'
@@ -70,8 +71,8 @@ app-run:
 app-setup: app-install app-pre-commit
 
 app-pre-commit:
-	chmod +x linters/git-hooks/bin/python linters/git-hooks/bin/resolve_venv_python.sh
-	$(PYTHON) -m pre_commit install --hook-type pre-commit --hook-type commit-msg --config $(PRE_COMMIT_CONFIG)
+	chmod +x linters/git-hooks/bin/python linters/git-hooks/bin/resolve_venv_python.sh linters/git-hooks/install.sh
+	bash linters/git-hooks/install.sh
 
 app-pre-commit-run: ci-quality
 	chmod +x linters/git-hooks/bin/python linters/git-hooks/bin/resolve_venv_python.sh
@@ -117,10 +118,17 @@ ci-python: quality-parity
 		$(MAKE) --no-print-directory "$$gate"; \
 	done
 
-ci-workflows:
-	+@set -e; for gate in gate-workflows-lint; do \
+ci-scripts:
+	+@set -e; for gate in gate-scripts-lint gate-scripts-validate gate-scripts-security gate-scripts-test gate-scripts-build; do \
 		$(MAKE) --no-print-directory "$$gate"; \
 	done
+
+ci-github:
+	+@set -e; for gate in gate-github-lint gate-github-validate gate-github-security gate-github-test gate-github-build; do \
+		$(MAKE) --no-print-directory "$$gate"; \
+	done
+
+ci-workflows: ci-github
 
 gate-python-lint: quality-python-version
 	$(CI_WORKSPACE) --area python --stage lint
@@ -137,8 +145,37 @@ gate-python-test: quality-python-version
 gate-python-build: quality-python-version
 	$(CI_WORKSPACE) --area python --stage build
 
-gate-workflows-lint:
-	actionlint .github/workflows/ci.yml
+gate-scripts-lint:
+	$(CI_WORKSPACE) --area scripts --stage lint
 
-ci-local: ci-commitlint ci-python ci-workflows
-ci-quality: ci-python ci-workflows
+gate-scripts-validate:
+	$(CI_WORKSPACE) --area scripts --stage validate
+
+gate-scripts-security:
+	$(CI_WORKSPACE) --area scripts --stage security
+
+gate-scripts-test:
+	$(CI_WORKSPACE) --area scripts --stage test
+
+gate-scripts-build:
+	$(CI_WORKSPACE) --area scripts --stage build
+
+gate-github-lint:
+	$(CI_WORKSPACE) --area github --stage lint
+
+gate-github-validate:
+	$(CI_WORKSPACE) --area github --stage validate
+
+gate-github-security:
+	$(CI_WORKSPACE) --area github --stage security
+
+gate-github-test:
+	$(CI_WORKSPACE) --area github --stage test
+
+gate-github-build:
+	$(CI_WORKSPACE) --area github --stage build
+
+gate-workflows-lint: gate-github-lint
+
+ci-local: ci-commitlint ci-python ci-github ci-scripts
+ci-quality: ci-python ci-github ci-scripts

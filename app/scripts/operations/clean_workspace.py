@@ -18,6 +18,7 @@ from python_gates import (
     stage_test,
     stage_validate,
 )
+from quality_checks import stage_github, stage_scripts
 
 
 def _dispatch(area: str, stage: str, coverage_fail_under: int) -> None:
@@ -29,19 +30,20 @@ def _dispatch(area: str, stage: str, coverage_fail_under: int) -> None:
         return
     if stage not in allowed:
         fail(f"[ERRO] Stage '{stage}' nao suportado para area '{area}'")
-    if stage == "lint":
+    if area == "scripts":
+        stage_scripts(stage)
+    elif area == "github":
+        stage_github(stage)
+    elif stage == "lint":
         stage_lint()
-        return
-    if stage == "validate":
+    elif stage == "validate":
         stage_validate()
-        return
-    if stage == "security":
+    elif stage == "security":
         stage_security()
-        return
-    if stage in {"test", "pytest"}:
+    elif stage in {"test", "pytest"}:
         stage_test(coverage_fail_under)
-        return
-    stage_build()
+    else:
+        stage_build()
 
 
 def main() -> None:
@@ -51,8 +53,12 @@ def main() -> None:
     parser.add_argument("--coverage-fail-under", type=int, choices=(100,), default=100)
     args = parser.parse_args()
     use_app_cwd()
-    _dispatch(args.area, args.stage, args.coverage_fail_under)
-    print("\n[SUCESSO] Estagio concluido com sucesso.")
+    try:
+        _dispatch(args.area, args.stage, args.coverage_fail_under)
+    except SystemExit:
+        print(f"[FALHA] AREA={args.area} STAGE={args.stage}", file=sys.stderr)
+        raise
+    print(f"\n[SUCESSO] AREA={args.area} STAGE={args.stage} concluido com sucesso.")
 
 
 if __name__ == "__main__":

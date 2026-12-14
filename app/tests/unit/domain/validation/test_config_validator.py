@@ -20,7 +20,7 @@ def test_validation_success():
 def test_validation_failure_url():
     """Testa falha de validacao para URL placeholder."""
     config = SupabaseConfig(url="{SUPABASE_URL}", anon_key="eyJ...")
-    with pytest.raises(ValidationError, match="Supabase URL was not discovered"):
+    with pytest.raises(ValidationError, match=r"^Supabase URL was not discovered\.$"):
         ConfigValidator.validate_supabase_config(config)
 
 
@@ -29,7 +29,7 @@ def test_validation_failure_url():
 def test_validation_failure_key():
     """Testa falha de validacao para chave placeholder."""
     config = SupabaseConfig(url="https://xyz.supabase.co", anon_key="{ANON_KEY}")
-    with pytest.raises(ValidationError, match="Supabase anonKey was not discovered"):
+    with pytest.raises(ValidationError, match=r"^Supabase anonKey was not discovered\.$"):
         ConfigValidator.validate_supabase_config(config)
 
 
@@ -38,5 +38,5 @@ def test_validation_failure_key():
 def test_validation_failure_format():
     """Testa falha de validacao para formato de URL invalido."""
     config = SupabaseConfig(url="invalid-url", anon_key="eyJ...")
-    with pytest.raises(ValidationError, match="Invalid Supabase URL format"):
+    with pytest.raises(ValidationError, match=r"^Invalid Supabase URL format: invalid-url$"):
         ConfigValidator.validate_supabase_config(config)

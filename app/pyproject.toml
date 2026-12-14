@@ -1,3 +1,7 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "supabase-recon"
 version = "0.0.0"
@@ -153,3 +157,15 @@ ignore_decorators = []
 ignore_names = []
 min_confidence = 70
 paths = ["src", "run.py", "scripts", "recon_paths.py"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/domain", "src/application", "src/infrastructure", "src/presentation"]
+
+[tool.mutmut]
+source_paths = [
+    "src/domain/validation/config_validator.py",
+]
+also_copy = ["src"]
+pytest_add_cli_args_test_selection = [
+    "tests/unit/domain/validation/test_config_validator.py",
+]

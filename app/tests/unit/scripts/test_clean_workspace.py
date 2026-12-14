@@ -28,6 +28,7 @@ def test_python_lint_and_validate_include_yaml_json():
         patch("python_gates.stage_json_validate") as json_validate,
         patch("python_gates.stage_layer_dependencies"),
         patch("python_gates.stage_structure"),
+        patch("python_gates.check_radon"),
     ):
         stage_lint()
         stage_validate()
@@ -41,7 +42,7 @@ def test_python_lint_and_validate_include_yaml_json():
 def test_python_area_includes_crash_first_stages():
     stages = AREA_STAGES["python"]
     assert {"lint", "validate", "security", "test", "build"}.issubset(stages)
-    assert list(AREA_STAGES) == ["python"]
+    assert set(AREA_STAGES) == {"python", "scripts", "github"}
 
 
 @pytest.mark.unit

@@ -1,31 +1,48 @@
-name: CI - Resumo
-description: Publica status dos jobs no GitHub Summary
+name: Pipeline Summary
+description: Publica resumo da execucao dos jobs no GitHub Step Summary em PT-BR
+
 inputs:
   commitlint:
     description: Resultado do job CI - Commitlint
-    required: true
+    required: false
+    default: "skipped"
   python:
     description: Resultado do job CI - Python
     required: true
-  workflows:
-    description: Resultado do job CI - Workflows
+  github:
+    description: Resultado do job CI - GitHub
     required: true
+  scripts:
+    description: Resultado do job CI - Scripts
+    required: true
+  sast:
+    description: Resultado do job CI - SAST
+    required: true
+  provenance:
+    description: Resultado do job CI - Proveniência
+    required: false
+    default: "skipped"
   release:
     description: Resultado do job CI - Release
-    required: true
+    required: false
+    default: "skipped"
+
 runs:
   using: composite
   steps:
-    - name: Resumo | Pipeline
+    - name: Escrever resumo
       shell: bash
       run: |
         {
-          echo "## Resumo CI"
+          echo "## Resumo da Esteira CI/CD"
           echo ""
-          echo "| Etapa | Status |"
-          echo "|-------|--------|"
-          echo "| Commitlint | ${{ inputs.commitlint }} |"
-          echo "| Python | ${{ inputs.python }} |"
-          echo "| Workflows | ${{ inputs.workflows }} |"
-          echo "| Release | ${{ inputs.release }} |"
+          echo "| Job | Resultado |"
+          echo "|---|---|"
+          echo "| CI - Commitlint | ${{ inputs.commitlint }} |"
+          echo "| CI - Python (Lint, Validate, Segurança, Testes/Mutação 100%, Build) | ${{ inputs.python }} |"
+          echo "| CI - GitHub | ${{ inputs.github }} |"
+          echo "| CI - Scripts | ${{ inputs.scripts }} |"
+          echo "| CI - SAST (CodeQL) | ${{ inputs.sast }} |"
+          echo "| CI - Proveniência (Artefatos e SBOM) | ${{ inputs.provenance }} |"
+          echo "| CI - Release | ${{ inputs.release }} |"
         } >> "$GITHUB_STEP_SUMMARY"

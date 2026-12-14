@@ -11,9 +11,11 @@ REPO_ROOT = APP_ROOT.parent
 SRC_ROOT = APP_ROOT / "src"
 
 STAGES = ("lint", "validate", "security", "test", "build", "clean", "pytest")
-AREAS = ("python",)
+AREAS = ("python", "scripts", "github")
 AREA_STAGES = {
     "python": {"lint", "validate", "security", "test", "build", "clean", "pytest"},
+    "scripts": {"lint", "validate", "security", "test", "build"},
+    "github": {"lint", "validate", "security", "test", "build"},
 }
 
 

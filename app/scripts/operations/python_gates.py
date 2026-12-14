@@ -9,6 +9,7 @@ from pathlib import Path
 
 from config_gates import stage_json_lint, stage_json_validate, stage_yaml_lint, stage_yaml_validate
 from gate_runtime import APP_ROOT, REPO_ROOT, SRC_ROOT, exit_if_violations, fail, run_command, run_tool
+from quality_checks import check_radon, check_runtime_licenses, current_time, run_mutmut_gate, verify_coverage_xml
 
 
 FORBIDDEN_IMPORTS = {
@@ -31,6 +32,7 @@ def stage_lint() -> None:
     subprocess.run(fix_cmd, check=True, text=True, cwd=APP_ROOT)
     run_tool("ruff", ["format", "--check", "."], "Ruff Format")
     run_tool("interrogate", ["-vv", "src"], "Interrogate Docstrings")
+    check_radon(SRC_ROOT)
     run_tool("vulture", [], "Vulture Dead Code Detection")
     stage_yaml_lint()
     stage_json_lint()
@@ -64,7 +66,7 @@ def stage_layer_dependencies() -> None:
 def stage_structure(max_lines: int = 300) -> None:
     print(f"\n>>> Executando: Verificacao Estrutural (Max {max_lines} linhas)")
     violations: list[str] = []
-    ignored = {".venv", "venv", ".git", ".mypy_cache", ".pytest_cache", ".ruff_cache", "build", "dist"}
+    ignored = {".venv", "venv", ".git", ".mypy_cache", ".pytest_cache", ".ruff_cache", "build", "dist", "mutants"}
     for path in APP_ROOT.rglob("*.py"):
         if any(part in ignored for part in path.parts):
             continue
@@ -84,8 +86,15 @@ def stage_validate() -> None:
 
 
 def stage_test(fail_under: int = 100) -> None:
+    xml_path = APP_ROOT / "coverage.xml"
+    if xml_path.exists():
+        xml_path.unlink()
+    started_at = current_time()
     run_tool("coverage", ["run", "--branch", "-m", "pytest"], "Pytest execution (branch coverage)")
     run_tool("coverage", ["report", f"--fail-under={fail_under}"], f"Coverage report (min {fail_under}%)")
+    run_tool("coverage", ["xml", "-o", str(xml_path)], "Coverage XML Export")
+    verify_coverage_xml(xml_path, started_at, REPO_ROOT)
+    run_mutmut_gate(APP_ROOT)
 
 
 def stage_security() -> None:
@@ -95,6 +104,7 @@ def stage_security() -> None:
         ignore_args.extend(["--ignore-vuln", vuln])
     run_tool("bandit", ["-r", "src", "-c", "pyproject.toml"], "Bandit Security Scan")
     run_tool("pip_audit", ignore_args, "Pip-audit Vulnerability Scan")
+    check_runtime_licenses()
     gitleaks = shutil.which("gitleaks")
     if gitleaks is None:
         fail("[ERRO] Gitleaks obrigatório no PATH.")
@@ -126,6 +136,7 @@ def stage_build() -> None:
         if not ok:
             fail(f"[ERRO] Falha no compileall: {target}")
     print("[OK] compileall concluido.")
+    run_tool("build", ["--wheel", "--no-isolation", "--outdir", "dist"], "Build Python Wheel")
 
 
 def stage_clean() -> None:
@@ -145,7 +156,18 @@ def stage_clean() -> None:
     for source in (SRC_ROOT, APP_ROOT / "tests", APP_ROOT / "scripts"):
         for path in source.rglob("__pycache__"):
             safe_remove(path)
-    for name in (".pytest_cache", ".ruff_cache", ".coverage", "htmlcov", "dist", "build", ".mypy_cache"):
+    for name in (
+        ".pytest_cache",
+        ".ruff_cache",
+        ".coverage",
+        "coverage.xml",
+        "htmlcov",
+        "dist",
+        "build",
+        ".mypy_cache",
+        "mutants",
+        ".mutmut-cache",
+    ):
         candidate = APP_ROOT / name
         if candidate.exists():
             safe_remove(candidate)
