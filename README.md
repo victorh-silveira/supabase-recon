@@ -97,6 +97,6 @@ make app-test
 
 O projeto implementa o padrão canônico universal de agentes sob o diretório [`.agents/`](.agents/), interoperável com qualquer ferramenta ou modelo de IA (Antigravity, Cursor, Claude Code, Copilot, etc.):
 - **Regras Canônicas**: [`.agents/rules/`](.agents/rules/)
-- **Habilidades Especializadas**: [`.agents/skills/`](.agents/skills/)
+- **Habilidades Operacionais**: [catálogo global](AGENTS.md#skills-globais-e-economia-de-tokens)
 - **Configuração MCP**: [`.agents/mcp.json`](.agents/mcp.json)
 - **Matriz de Rastreabilidade**: [`docs/agent-coverage.md`](docs/agent-coverage.md)

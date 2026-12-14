@@ -22,7 +22,7 @@ Diretrizes mandatórias de estilo, formatação, qualidade estática e práticas
 ## 2. Linters e Formatadores
 
 - **Formatador Oficial**: `black` com line length padrão de 88 caracteres.
-- **Linter e Import Sorter**: `ruff` e `flake8` configurados em `app/pyproject.toml`.
+- **Linter e Import Sorter**: Ruff configurado em `app/pyproject.toml`.
 - **Formatação de YAML e JSON**: Validados no estágio `validate` dos quality gates.
 
 ---

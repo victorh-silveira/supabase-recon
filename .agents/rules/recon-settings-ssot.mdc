@@ -17,3 +17,7 @@ Gerenciamento seguro e centralizado de parâmetros de execução.
 - Todas as propriedades devem possuir tipagem estrita (ex.: `int`, `str`, `Path`, `bool`).
 - Flag `RECON_DISABLE_DOTENV`: Permite que testes ou ambientes de CI ignorem arquivos `.env` locais para garantir determinismo.
 - Proibido uso direto de `os.environ.get` fora da infraestrutura de configuração.
+
+## Validação de alterações de configuração
+
+- Adicione atributos tipados a `Settings` com prefixo `RECON_`. Sincronize `.env.example` com valor seguro e `docs/engineering-settings-ssot.md`. Teste valores padrão, precedência de ambiente e `RECON_DISABLE_DOTENV`.

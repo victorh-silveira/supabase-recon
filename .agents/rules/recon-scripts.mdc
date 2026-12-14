@@ -15,3 +15,8 @@ Padrões para automação local e scripts auxiliares.
 ## 2. Invariantes
 - Scripts devem tratar códigos de saída (exit codes) rigorosamente (0 para sucesso, diferente de zero para falhas bloqueantes).
 - Parâmetro `--coverage-fail-under` fixado em 100 por padrão nas chamadas de teste.
+
+## Operação local
+
+- Consulte `make help`, `make app-install` e `make app-pre-commit`. Use os alvos `app-lint`, `app-validate`, `app-security`, `app-test` e `app-build` para verificar as áreas alteradas.
+- Para diagnóstico da CLI, trabalhe com fixtures locais sintéticas e transporte simulado. Limpe caches pelo alvo canônico `make app-clean` quando necessário.

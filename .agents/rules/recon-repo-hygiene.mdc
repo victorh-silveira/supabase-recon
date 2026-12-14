@@ -16,3 +16,7 @@ Manutenção de uma base de código limpa, auditável e sem resíduos.
 - Proibido versionar caches de IDEs (`.vscode` exceto `settings.json`, `.idea`, `.pytest_cache`, `__pycache__`).
 - Proibido comitar branches locais contendo arquivos temporários de investigação.
 - Execução regular do alvo de limpeza `make app-clean` antes de fechar PRs ou entregas.
+
+## Auditoria de artefatos
+
+- Use Vulture para localizar símbolos suspeitos e confirme ausência de uso antes de removê-los. Inspecione a árvore rastreada para descartar rascunhos, logs e arquivos temporários. Mantenha `output/` ignorado e use o alvo `make app-clean` para caches.

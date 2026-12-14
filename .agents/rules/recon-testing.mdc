@@ -18,4 +18,17 @@ Garantia de confiabilidade com cobertura exaustiva e testes determinísticos.
 - **Ambiente de Execução**: Testes executados exclusivamente no terminal **WSL Linux** via `pytest app/tests`.
 
 ## 3. Matriz de Agentes
-- O teste `app/tests/unit/test_agent_coverage_matrix.py` valida 100% da correspondência entre a documentação da matriz, as regras em `.agents/rules/` e as skills em `.agents/skills/`.
+- O teste `app/tests/unit/test_agent_coverage_matrix.py` valida 100% da correspondência entre a documentação da matriz, as regras em `.agents/rules/` e as skills globais declaradas em `AGENTS.md`.
+
+## Validação por camada e autorização
+
+- Localize o ponto de entrada, o caso de uso e a porta afetada. Use fixtures sintéticas para invariantes do domínio, fakes para aplicação e verificação local para o contrato da fronteira.
+- Modele papéis e políticas RLS com dados sintéticos em testes locais de serviços próprios. Verifique os resultados esperados de autorização e a redação de credenciais no relatório usando transporte simulado.
+
+## Diagnóstico da composição
+
+- Para falhas da orquestração, exercite cada estágio via fakes das portas HTTP e de arquivos. Cubra o fallback com fixtures sintéticas e verifique origem de falhas de escrita no caminho de saída configurado.
+
+## Contratos locais de parsing e CLI
+
+- Use amostras sintéticas para testar o parser e declarar o contrato OpenAPI de um serviço próprio. Rode o bootstrap com adaptadores simulados e valide o arquivo de saída e a redação de credenciais pelo ponto de entrada normal.

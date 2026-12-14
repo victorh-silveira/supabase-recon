@@ -18,3 +18,11 @@ O projeto adota Domain-Driven Design (DDD) com Arquitetura Hexagonal (Ports & Ad
 - Inversão de dependência estrita: camadas externas dependem das internas; nunca o contrário.
 - Imports limpos e explícitos: `from domain.entities...`, `from application.ports...`.
 - Ausência total de lógica de apresentação ou renderização Rich em use cases ou domínio.
+
+## Parsing e documentação OpenAPI
+
+- Exercite `BundleParserService` e `SwaggerBuilderService` com fixtures sintéticas e contratos de serviços próprios. Verifique robustez e limites das regex em entradas grandes, estrutura OpenAPI 3.0 e declarações de segurança com valores fictícios.
+
+## Porta HTTP
+
+- Verifique as salvaguardas da [regra de transporte](recon-http-yaml-security.mdc) nos adaptadores. Exercite o caso de uso através da porta e de um fake.

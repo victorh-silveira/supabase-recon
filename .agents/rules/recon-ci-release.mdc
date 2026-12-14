@@ -16,3 +16,8 @@ Governança de entrega automatizada e controle de versões.
 - Mensagens de commit redigidas exclusivamente em **PT-BR**.
 - Escopos autorizados: `all`, `app`, `bundle`, `cli`, `config`, `deps`, `domain`, `infra`, `regex`, `repo`, `swagger`, `test`, `tester`, `linters`.
 - Proibido bypass de validações no hook de pre-commit ou em pipelines de CI.
+
+## Manutenção e diagnóstico
+
+- Para falha em CI, inspecione o job e reproduza o gate equivalente no WSL. Mantenha o Commitlint alinhado ao Semantic Release e confira as permissões do token do job de publicação.
+- Diagnostique o pre-commit no estágio que falhou. Rode Ruff e validação de formatos, confirme o teto de 300 linhas de `app/src/**/*.py` e os gates de segurança, testes com cobertura de branches a 100% e build. Para mensagens, siga `linters/commitlint.config.mjs` e Conventional Commits em PT-BR.
