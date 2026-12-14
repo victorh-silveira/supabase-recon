@@ -15,3 +15,7 @@ Diretrizes para auditoria e rastreamento de eventos sem vazamento de dados sens�
 - **Zero Vazamento de Secrets**: Proibido registrar tokens JWT, anon keys inteiras ou dados sensíveis em logs informativos (`INFO`). Anon keys devem ser mascaradas (ex.: `eyJhb...[TRUNCATED]`).
 - **Sem Logs no Domínio**: Entidades e services puros de domínio não realizam chamadas a loggers; eles comunicam resultados via retornos de método ou exceções de domínio.
 - Proibido dump indiscriminado de corpos de requisição/resposta de grande porte em nível `INFO`.
+
+## Diagnóstico do analisador
+
+- Correlacione o estágio que falhou com o resultado esperado e valide a redação de JWT e outros dados do relatório com fixtures sintéticas e transporte simulado.

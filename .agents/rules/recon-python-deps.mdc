@@ -16,3 +16,7 @@ Governança do ecossistema de bibliotecas e ferramentas da aplicação.
 - Verificação obrigatória contra vulnerabilidades conhecidas via `pip-audit`.
 - Adição de novos pacotes deve ser precedida de análise de superfície de ataque e justificativa de arquitetura.
 - Proibido manter pacotes órfãos ou não utilizados nos manifests de requisitos.
+
+## Auditoria de dependências
+
+- Separe dependências de runtime de ferramentas de desenvolvimento. Preserve a pinagem, confirme a versão corrigida estável e valide as dependências no ambiente Python 3.13.18 com o gate `app-security` e a suíte offline.

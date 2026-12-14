@@ -9,7 +9,7 @@ Diretrizes para esteiras do GitHub Actions, convenção de commits e versionamen
 A esteira do GitHub Actions dispara em pull requests e pushes na branch `main`:
 1. **Ambiente**: Execução em container Ubuntu com Python 3.13.18.
 2. **Quality Gates**:
-   - `lint`: Verificação com `ruff`, `flake8` e `black`.
+   - `lint`: Verificação e formatação com Ruff.
    - `validate`: Validação estrutural de arquivos YAML e JSON.
    - `security`: Análise de vulnerabilidades com `bandit` e `pip-audit`.
    - `test`: Execução completa com `pytest` e validação de 100% de cobertura branch.

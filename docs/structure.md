@@ -9,7 +9,9 @@ Mapeamento exaustivo da organização de diretórios e arquivos do **Supabase Re
 ```text
 supabase-recon/
 ├── AGENTS.md                  # SSOT e ponto de entrada para agentes e desenvolvedores
-├── .agents/                   # Harness canônico universal de IA (rules, skills, mcp.json)
+├── GEMINI.md                  # Espelho do manifesto AGENTS.md
+├── .agents/                   # Perfis, regras e manifesto MCP
+│   └── skills/README.md       # Roteamento para o catálogo global de skills
 ├── app/                       # Código-fonte da aplicação, testes e scripts operacionais
 ├── docs/                      # Documentação de arquitetura, padrões e cursos
 ├── linters/                   # Configuração de linters, git hooks e commitlint

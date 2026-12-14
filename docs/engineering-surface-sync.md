@@ -10,7 +10,7 @@ Uma superfície é o conjunto coeso formado por:
 1. **Código-Fonte**: Arquivos de implementação (`app/src/`).
 2. **Documentação de Arquitetura**: Manuais conceituais e estruturais (`docs/`).
 3. **Regra Canônica de IA**: Diretriz normativa (`.agents/rules/*.mdc`).
-4. **Habilidade Operacional de IA**: Procedimento acionável (`.agents/skills/*/SKILL.md`).
+4. **Habilidade Operacional de IA**: Skill declarada no [catálogo global do projeto](../AGENTS.md#skills-globais-e-economia-de-tokens). Verifique as referências da matriz e o espelho `GEMINI.md`.
 5. **Teste de Harness**: Validação automatizada em `app/tests/unit/test_agent_coverage_matrix.py`.
 
 ---

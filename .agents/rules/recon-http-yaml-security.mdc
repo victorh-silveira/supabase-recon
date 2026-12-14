@@ -20,3 +20,12 @@ Salvaguardas mandatórias para adaptadores de transporte de rede e processamento
 
 ## 3. Prevenção de ReDoS
 - Expressões regulares de extração de bundles compilados devem ser testadas contra backtracking catastrófico e encapsuladas com timeouts lógicos na orquestração.
+
+## Resiliência e revisão AppSec
+
+- Confira validação de destinos e proteção anti-SSRF, timeouts por configuração e retentativas limitadas com backoff para erros transitórios. Use mocks HTTP nas unidades.
+- Verifique `yaml.safe_load`, regex sem backtracking catastrófico, segregação do bootstrap e redação de JWT e outros dados sensíveis. Revise `.gitignore`, logging e configuração sem expor credenciais.
+
+## Autorização no contrato local
+
+- Verifique a resposta esperada para cada papel com testes de política RLS locais e dados sintéticos. Confirme a redação de credenciais sem registrar valores de configuração.

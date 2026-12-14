@@ -12,9 +12,13 @@ Padrões de qualidade de código e conformidade aplicáveis a todo o repositóri
 - **Ausência de Comentários**: Proibidos comentários inline (`# comentário`). Toda intenção técnica deve ser documentada exclusivamente através de nomes expressivos e docstrings formais em **PT-BR** nos módulos, classes, métodos e funções (incluindo testes).
 - **Idioma de Docstrings**: Todas as docstrings em `app/` devem ser redigidas exclusivamente em **PT-BR**.
 - **Tipagem Estrita**: Type annotations completas em todos os parâmetros e retornos; validação rigorosa com `mypy --strict`.
-- **Estilo Canônico**: Código formatado e validado com `ruff`, `flake8` e `black`.
+- **Estilo Canônico**: Código formatado e validado com Ruff (`ruff check` e `ruff format --check`).
 
 ## 2. Fluxo Crash-First de Pre-Commit
 - O pre-commit opera com `fail_fast: true` no estágio `commit-msg`.
 - Ordem de execução: Commitlint em PT-BR → Linters Python → Validação de Configs (YAML/JSON) → Auditoria de Segurança (Bandit, pip-audit) → Testes unitários com cobertura 100%.
 - Proibido afrouxar verificações ou flags (`--no-verify`) para contornar falhas.
+
+## Formação e quality gates
+
+- Consulte a [trilha defensiva](../../docs/courses/senior-appsec-path.md) e a [regra de CI](recon-ci-release.mdc) para critérios de revisão, reprodução de gates e diagnóstico do pre-commit.

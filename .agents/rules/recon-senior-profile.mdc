@@ -15,3 +15,8 @@ Padrão de excelência profissional e atitude técnica esperada no repositório.
 ## 2. Invariantes
 - Proibido introduzir soluções que contornem os limites de linhas (300 linhas) ou afrouxem a cobertura de testes (100%).
 - Proibido uso de suposições sem conferência no código-fonte existente.
+
+## Formação e revisão em AppSec
+
+- Use `docs/courses/senior-appsec-path.md` como índice de formação. Priorize fronteiras hexagonais, proteção de dados, validação de entrada e transportes com fakes e fixtures sintéticas.
+- Restrinja a revisão prática a código e artefatos próprios. Registre evidência sanitizada e critério de correção.
