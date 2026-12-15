@@ -27,9 +27,9 @@ Aplique a [regra de engenharia](.agents/rules/engenharia-senior.mdc) e a skill g
 
 ## Skills Globais e Economia de Tokens
 
-- Sempre ativas: `caveman`, `handoff`, `dispatching-parallel-agents`, `subagent-driven-development`, `using-superpowers`, `writing-plans`, `executing-plans`, `ddd-hexagonal-architect` e `zero-defect-quality-gate`.
+- Sempre ativas: `caveman`, `handoff`, `dispatching-parallel-agents`, `subagent-driven-development`, `using-superpowers`, `writing-plans`, `executing-plans`, `domain-driven-design`.
 - Desenvolvimento e validação: `python-pro`, `pytest-skill`, `test-driven-development`, `systematic-debugging`, `verification-before-completion` e `code-review`.
-- Plataformas e segurança: `github-actions-advanced`, `api-security-best-practices`.
+- Plataformas e segurança: `github-actions`, `threat-modeling`.
 
 Carregue skills por nome no catálogo global instalado em `~/.gemini/config/skills/` ou `~/.codex/skills/`. Restrinja a leitura aos arquivos do fluxo afetado, delegue frentes independentes com contexto delimitado e mantenha no chat apenas as decisões e os resultados de verificação.
 
@@ -97,18 +97,18 @@ Carregue skills por nome no catálogo global instalado em `~/.gemini/config/skil
 |---|---|---|
 | Qualquer alteração no repositório | este arquivo + [`docs/agent-coverage.md`](docs/agent-coverage.md) | `verification-before-completion` |
 | Núcleo de domínio, ports e segurança AppSec | [`docs/engineering-senior-profile.md`](docs/engineering-senior-profile.md) | `code-review` |
-| Onboarding técnico e nivelamento | [`docs/courses/senior-appsec-path.md`](docs/courses/senior-appsec-path.md) | `api-security-best-practices` |
+| Onboarding técnico e nivelamento | [`docs/courses/senior-appsec-path.md`](docs/courses/senior-appsec-path.md) | `threat-modeling` |
 | Catálogo de personas especialistas | [`docs/agents/README.md`](docs/agents/README.md) | `code-review` |
-| Qualidade de código e pre-commit | [`docs/engineering-standards.md`](docs/engineering-standards.md) | `zero-defect-quality-gate` |
+| Qualidade de código e pre-commit | [`docs/engineering-standards.md`](docs/engineering-standards.md) | `verification-before-completion` |
 | Fechamento e sincronização de superfícies | [`docs/engineering-surface-sync.md`](docs/engineering-surface-sync.md) | `verification-before-completion` |
 | Arquitetura DDD e inventário estrutural | [`docs/arquitetura.md`](docs/arquitetura.md) + [`docs/structure.md`](docs/structure.md) | `systematic-debugging` |
 | Logging semântico e estruturado | [`docs/engineering-logging.md`](docs/engineering-logging.md) | `systematic-debugging` |
-| Segurança em transporte HTTP e YAML | [`docs/engineering-http-yaml-security.md`](docs/engineering-http-yaml-security.md) | `api-security-best-practices` |
-| CI/CD, GitHub Actions e Release | [`docs/engineering-ci-release.md`](docs/engineering-ci-release.md) | `github-actions-advanced` |
+| Segurança em transporte HTTP e YAML | [`docs/engineering-http-yaml-security.md`](docs/engineering-http-yaml-security.md) | `threat-modeling` |
+| CI/CD, GitHub Actions e Release | [`docs/engineering-ci-release.md`](docs/engineering-ci-release.md) | `github-actions` |
 | Configurações SSOT e variáveis `RECON_*` | [`docs/engineering-settings-ssot.md`](docs/engineering-settings-ssot.md) | `python-pro` |
 | Depuração da pipeline de análise | [`docs/arquitetura.md`](docs/arquitetura.md) | `systematic-debugging` |
 | Engenharia reversa de bundles e OpenAPI | [`docs/arquitetura.md`](docs/arquitetura.md) | `test-driven-development` |
 | Testes de autorização e confiabilidade | [`docs/arquitetura.md`](docs/arquitetura.md) | `pytest-skill` |
 | Governança de dependências Python | [`docs/engineering-python-deps.md`](docs/engineering-python-deps.md) | `python-pro` |
-| Higienização de código e limpeza | [`docs/engineering-repo-hygiene.md`](docs/engineering-repo-hygiene.md) | `zero-defect-quality-gate` |
+| Higienização de código e limpeza | [`docs/engineering-repo-hygiene.md`](docs/engineering-repo-hygiene.md) | `verification-before-completion` |
 | Operação via Makefile e CLI | [`docs/engineering-python.md`](docs/engineering-python.md) | `verification-before-completion` |
