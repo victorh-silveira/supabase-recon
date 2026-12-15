@@ -14,18 +14,18 @@ O harness canônico universal reside em [`.agents/`](../.agents/) e é **version
 | Engenharia por camada | [Contrato do projeto](../AGENTS.md) | `engenharia-senior.mdc` | `verification-before-completion` |
 | Doutrina e Ética LLM | [llm-doctrine.md](llm-doctrine.md) | `recon-llm-doctrine.mdc` | `verification-before-completion` |
 | Perfil Sênior de Engenharia | [engineering-senior-profile.md](engineering-senior-profile.md) | `recon-senior-profile.mdc` | `code-review` |
-| Personas e Agentes | [agents/README.md](agents/README.md) | `recon-senior-profile.mdc` | `api-security-best-practices` |
-| Trilha de Formação Sênior | [courses/senior-appsec-path.md](courses/senior-appsec-path.md) | `recon-senior-profile.mdc` | `api-security-best-practices` |
-| Engenharia e Quality Gates | [engineering-standards.md](engineering-standards.md) | `recon-engineering.mdc` + `recon-testing.mdc` | `zero-defect-quality-gate` |
+| Personas e Agentes | [agents/README.md](agents/README.md) | `recon-senior-profile.mdc` | `threat-modeling` |
+| Trilha de Formação Sênior | [courses/senior-appsec-path.md](courses/senior-appsec-path.md) | `recon-senior-profile.mdc` | `threat-modeling` |
+| Engenharia e Quality Gates | [engineering-standards.md](engineering-standards.md) | `recon-engineering.mdc` + `recon-testing.mdc` | `verification-before-completion` |
 | Domínio Puro (DDD) | [arquitetura.md](arquitetura.md) + [structure.md](structure.md) | `recon-domain-pure.mdc` | — |
 | Arquitetura Hexagonal e Portas | [arquitetura.md](arquitetura.md) + [structure.md](structure.md) | `recon-hexagonal.mdc` | `systematic-debugging` |
 | Observabilidade e Logging | [engineering-logging.md](engineering-logging.md) | `recon-logging.mdc` | `systematic-debugging` |
-| Segurança em Transporte HTTP e YAML | [engineering-http-yaml-security.md](engineering-http-yaml-security.md) | `recon-http-yaml-security.mdc` | `api-security-best-practices` |
+| Segurança em Transporte HTTP e YAML | [engineering-http-yaml-security.md](engineering-http-yaml-security.md) | `recon-http-yaml-security.mdc` | `threat-modeling` |
 | Apresentação Terminal e Rich | [engineering-http-yaml-security.md](engineering-http-yaml-security.md) | `recon-presentation-rich.mdc` | `code-review` |
-| Integração Contínua e Release | [engineering-ci-release.md](engineering-ci-release.md) | `recon-ci-release.mdc` | `github-actions-advanced` |
+| Integração Contínua e Release | [engineering-ci-release.md](engineering-ci-release.md) | `recon-ci-release.mdc` | `github-actions` |
 | Configurações SSOT e .env | [engineering-settings-ssot.md](engineering-settings-ssot.md) | `recon-settings-ssot.mdc` | `python-pro` |
 | Governança de Dependências Python | [engineering-python-deps.md](engineering-python-deps.md) | `recon-python-deps.mdc` | `python-pro` |
-| Higienização e Limpeza do Repo | [engineering-repo-hygiene.md](engineering-repo-hygiene.md) | `recon-repo-hygiene.mdc` | `zero-defect-quality-gate` |
+| Higienização e Limpeza do Repo | [engineering-repo-hygiene.md](engineering-repo-hygiene.md) | `recon-repo-hygiene.mdc` | `verification-before-completion` |
 | Sincronização de Superfícies | [engineering-surface-sync.md](engineering-surface-sync.md) | `recon-surface-sync.mdc` | `verification-before-completion` |
 | Contrato Prompt-Modelo | [prompt-model.md](../prompt-model.md) | `recon-engineering.mdc` | `verification-before-completion` |
 | Automação de Scripts e Makefile | [engineering-python.md](engineering-python.md) + [structure.md](structure.md) | `recon-scripts.mdc` | `verification-before-completion` |
@@ -33,7 +33,7 @@ O harness canônico universal reside em [`.agents/`](../.agents/) e é **version
 | Pipeline de Análise de Aplicação | [arquitetura.md](arquitetura.md) | `recon-hexagonal.mdc` | `systematic-debugging` |
 | Engenharia Reversa de Bundle e Swagger | [arquitetura.md](arquitetura.md) | `recon-hexagonal.mdc` + `recon-testing.mdc` | `test-driven-development` |
 | Auditoria e Testes de Confiabilidade | [arquitetura.md](arquitetura.md) | `recon-testing.mdc` + `recon-http-yaml-security.mdc` | `pytest-skill` |
-| Adaptador de Rede HTTP | [engineering-logging.md](engineering-logging.md) + [engineering-http-yaml-security.md](engineering-http-yaml-security.md) | `recon-hexagonal.mdc` + `recon-http-yaml-security.mdc` | `api-security-best-practices` |
+| Adaptador de Rede HTTP | [engineering-logging.md](engineering-logging.md) + [engineering-http-yaml-security.md](engineering-http-yaml-security.md) | `recon-hexagonal.mdc` + `recon-http-yaml-security.mdc` | `threat-modeling` |
 
 ---
 
