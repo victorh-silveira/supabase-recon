@@ -13,6 +13,8 @@
 
 Ferramenta profissional de reconhecimento e mapeamento automatizado de segurança para aplicações modernas construídas com **Lovable** e **Supabase**. O analisador realiza engenharia reversa defensiva em bundles JavaScript compilados para descobrir infraestruturas de backend, endpoints de autenticação, tabelas expostas e configurações de API.
 
+> **Uso autorizado e defensivo:** ferramenta de auditoria de segurança para aplicações Supabase próprias ou com autorização expressa do responsável. Não utilize contra sistemas de terceiros sem permissão.
+
 ---
 
 Consulte o [índice da documentação técnica](docs/README.md).
@@ -100,3 +102,4 @@ O projeto implementa o padrão canônico universal de agentes sob o diretório [
 - **Habilidades Operacionais**: [catálogo global](AGENTS.md#skills-globais-e-economia-de-tokens)
 - **Configuração MCP**: [`.agents/mcp.json`](.agents/mcp.json)
 - **Matriz de Rastreabilidade**: [`docs/agent-coverage.md`](docs/agent-coverage.md)
+> **Uso autorizado e defensivo:** ferramenta de auditoria de segurança para aplicações Supabase próprias ou com autorização expressa do responsável. Não utilize contra sistemas > **Uso autorizado e defensivo:** ferramenta de auditoria de segurança para aplicações Supabase próprias ou com autorização expressa do responsável. Não utilize contra sistemas de terceiros 
