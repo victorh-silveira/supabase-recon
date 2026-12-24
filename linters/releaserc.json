@@ -26,7 +26,7 @@
           },
           {
             "type": "revert",
-            "release": "patch"
+            "release": false
           },
           {
             "type": "refactor",
